@@ -1,0 +1,35 @@
+Valentine desplegó cuidadosamente el pájaro.
+En su interior había un mensaje.
+Sofia: Traigan la libreta a la bodega esta noche. Vengan solos.
+Valentine: Parece que hemos llamado demasiado la atención.
+Sofia: ¿Crees que sea el hombre de la gorra?
+Valentine: Es probable.
+Sofia: ¿Qué hacemos?
+Valentine observó las fotografías almacenadas en su teléfono.
+- Enviar copias de las pruebas a las autoridades.
+	set {Pistas} += 2
+	Valentine: Si algo ocurre, las pruebas no desaparecerán con nosotros.
+	Sofia: Buena idea. Así podrán continuar la investigación.
+- Preparar un plan junto con Sofia.
+	set {Confianza} += 2
+	Valentine: No tomaremos ninguna decisión sin consultar al otro.
+	Sofia: Prométeme que saldremos juntos de esto.
+	Valentine: Te lo prometo.
+- Acudir inmediatamente para no perder la oportunidad.
+	set {Confianza} -= 1
+	Valentine: Tenemos que irnos ahora.
+	Sofia: ¿Sin avisarle a nadie? No me gusta esto.
+Sofia sostuvo la libreta entre sus manos.
+if {Confianza} >= 5:
+	Sofia: Al principio pensé que tendría que resolver esto sola.
+	Sofia: Me alegra haber encontrado a alguien en quien confiar.
+	Valentine: Todavía nos queda trabajo, compañera.
+else:
+	Sofia: Cuando termine todo esto, necesito hablar con mi hermano.
+	Valentine: Primero debemos asegurarnos de que podamos cerrar el caso.
+La noche cayó sobre la ciudad.
+Ambos se dirigieron hacia la dirección anotada en la libreta.
+Al llegar encontraron una luz encendida dentro de la bodega.
+Valentine: Es aquí.
+Sofia: Terminemos lo que empezamos.
+jump escena9/

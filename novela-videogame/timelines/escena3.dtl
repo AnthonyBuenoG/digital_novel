@@ -1,0 +1,36 @@
+La libreta estaba llena de fechas, nombres tachados y dibujos de figuras de papel.
+Sofia: Esta no parece una libreta de trabajo normal.
+Valentine: Son registros de movimientos.
+Valentine pasó lentamente las páginas.
+En una de ellas aparecían cuatro figuras dibujadas.
+Una grulla, un zorro, un barco y un pájaro.
+Sofia: Son los mismos origamis.
+Valentine: Y cada figura tiene una anotación diferente.
+Valentine: Grulla, cuatro. Zorro, uno. Barco, siete.
+Sofia: ¿Y el pájaro?
+Valentine: No tiene número. Solo una palabra.
+Sofia: ¿Qué dice?
+Valentine: Salida.
+Sofia: Cuatro, uno, siete... El reloj marcaba las cuatro y diecisiete.
+Valentine: Demasiadas coincidencias.
+Valentine fotografió las páginas de la libreta con su teléfono.
+set {Pistas} += 1
+Después cerró la libreta y la guardó cuidadosamente.
+Sofia: ¿Vas a quedártela?
+Valentine observó a Sofia durante unos segundos.
+Valentine: No. Creo que debe permanecer contigo.
+Valentine le entregó la libreta.
+set {Confianza} += 1
+Sofia: Gracias. Es importante para mí.
+Entre las últimas páginas encontraron una tarjeta del depósito municipal de documentos.
+En el reverso estaba escrita la palabra casillero.
+Valentine: Cuatrocientos diecisiete.
+Sofia: ¿Crees que la llave abre ese casillero?
+Valentine: Es nuestra mejor posibilidad.
+Un ruido procedente de la calle interrumpió la conversación.
+Sofia se acercó a la ventana.
+Sofia: Valentine... hay alguien ahí abajo.
+Un hombre con gorra observaba directamente hacia el departamento.
+Al notar que Sofia lo había descubierto, comenzó a alejarse.
+Valentine: No estamos solos en esta investigación.
+jump escena4/

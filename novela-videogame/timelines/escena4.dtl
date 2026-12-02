@@ -1,29 +1,40 @@
-# ESCENA 4 - Sabado 10 de octubre, 11:00 am (PROPUESTA, ajusta a tu gusto)
-# Despues de escena3 agrega al final: jump escena4/
-
-Valentine ha pasado la mañana revisando las fotos de la libreta. Sofia llega a su oficina con dos cafés.
-Sofia: ¿Encontraste algo?
-Valentine: El número del origami aparece en las últimas páginas, subrayado tres veces: cuatro, uno, siete.
-Sofia: ¿Una dirección? ¿Un casillero?
-Valentine: Hay un depósito de documentos del juzgado en el centro. Sus casilleros tienen tres dígitos.
-Sofia se queda mirando el vaso.
-Sofia: Mi hermano trabajaba ahí como contador externo... Nunca me dijo para quién.
-
-- Ir esta misma tarde al depósito, antes de que alguien limpie las pistas.
+Valentine y Sofia salieron del edificio.
+La lluvia había disminuido, pero las calles continuaban casi vacías.
+Sofia: Es ese hombre. El de la gorra.
+Valentine: Lo veo.
+El desconocido se detuvo bajo una farola.
+join Anonimo right
+Anonimo: Deberían regresar a casa.
+Sofia: ¿Quién eres?
+Anonimo: Alguien que sabe cuándo dejar de hacer preguntas.
+Valentine: ¿Nos estabas vigilando?
+Anonimo: No todo lo que parece un robo lo es.
+Sofia: ¿Qué sabes sobre mi hermano?
+Anonimo: Pregúntale por qué conservó la libreta.
+Sofia dio un paso hacia el desconocido.
+- Interrogar al desconocido sobre los origamis.
 	set {Pistas} += 1
-	Valentine: Si alguien nos vigila, no podemos darle tiempo.
-	Sofia: Entonces vamos ahora.
-- Pedirle a Sofia que te cuente todo lo que sabe, sin ocultar nada.
-	set {Confianza} += 1
-	Sofia (feliz): Gracias por preguntarme, y no solo por decidir por mí.
-	Sofia: Mi hermano me dio una llave pequeña hace un mes. Dijo que era "para emergencias".
-	Valentine: Esa llave puede abrir el casillero.
-- Esperar a mañana y preparar un plan con calma.
-	set {Confianza} += 1
-	Valentine: Si vamos a ciegas, nos atrapan.
-	Sofia: Está bien... pero no puedo dormir pensando en eso.
-
-Sofia: Valentine, sea lo que sea, no pienso soltar esto.
-Valentine: Ya lo sé. Vamos.
-
+	Valentine: ¿Qué significan las figuras?
+	Anonimo: Las figuras identifican los expedientes. No son simples adornos.
+	Valentine: ¿Expedientes de qué?
+	Anonimo: Eso tendrán que descubrirlo.
+- Mantener a Sofia alejada del peligro.
+	set {Confianza} += 2
+	Valentine: Sofia, mantente cerca de mí.
+	Sofia: No quiero que te ocurra nada tampoco.
+- Acusar directamente al desconocido.
+	set {Confianza} -= 1
+	Valentine: Tú eres el responsable de los robos.
+	Anonimo: Acusar sin pruebas. Qué decepcionante.
+	Sofia: Valentine, todavía no sabemos quién es.
+Anonimo: Si encuentran lo que buscan, no confíen en la primera versión de la historia.
+El hombre dejó caer una figura de papel.
+leave Anonimo
+Después desapareció entre las calles.
+Sofia recogió la figura.
+Sofia: Es un barco.
+Valentine: El tercer origami.
+En su interior había un siete escrito a lápiz.
+Sofia: Entonces el número es definitivamente 417.
+Valentine: Tenemos que llegar al depósito.
 jump escena5/

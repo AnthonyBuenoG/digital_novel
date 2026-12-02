@@ -1,0 +1,87 @@
+if {Pistas} >= 7 and {Confianza} >= 5:
+	A lo lejos comenzaron a escucharse sirenas.
+	Anonimo: ¿Qué hicieron?
+	Valentine: Antes de venir dejamos constancia de nuestra investigación.
+	Sofia: Y ahora tenemos los documentos originales.
+	El desconocido comprendió que ya no podía ocultar la verdad.
+	Las autoridades llegaron y aseguraron la bodega.
+	El responsable fue detenido y los documentos quedaron bajo custodia.
+	leave Anonimo
+	Dos semanas después...
+	La investigación permitió identificar a todas las víctimas del fraude.
+	Varias pertenencias robadas fueron recuperadas y comenzó el proceso para devolver las propiedades afectadas.
+	El hermano de Sofia regresó a la ciudad y aceptó declarar sobre su participación.
+	Sofia: Mi hermano cometió errores. Pero al menos ahora está dispuesto a asumirlos.
+	Valentine: Decir la verdad también tiene consecuencias.
+	Sofia: Lo sé. Y estaremos preparados para ellas.
+	Sofia colocó una grulla de papel sobre el escritorio de Valentine.
+	Valentine: ¿Otro origami?
+	Sofia (feliz): Esta vez no es una amenaza.
+	Sofia (feliz): Es un recuerdo de nuestro primer caso juntos.
+	Valentine: ¿Nuestro primer caso?
+	Sofia (feliz): ¿O pensabas deshacerte de mí tan fácilmente?
+	Valentine: Supongo que necesitaré otro escritorio.
+	Por primera vez en varios días, la oficina se llenó de risas.
+	Las figuras que alguna vez representaron miedo ahora eran el recuerdo de una verdad recuperada.
+	FINAL BUENO
+	LA VERDAD AL DESCUBIERTO
+	Caso resuelto.
+elif {Pistas} >= 4:
+	El desconocido miró hacia la puerta.
+	Anonimo: Esto todavía no ha terminado.
+	Aprovechando la confusión, abandonó la bodega.
+	leave Anonimo
+	Valentine y Sofia lograron recuperar parte de los documentos.
+	Sin embargo, algunas pruebas importantes habían desaparecido.
+	Dos semanas después...
+	Las autoridades confirmaron la existencia de varias transferencias fraudulentas.
+	Algunas víctimas pudieron recuperar sus bienes.
+	Pero las pruebas no fueron suficientes para localizar y procesar al principal responsable.
+	El hermano de Sofia regresó para declarar.
+	Sofia: Al menos sabemos lo que ocurrió.
+	Valentine: Sí. Aunque todavía falta hacer justicia.
+	if {Confianza} >= 5:
+		Sofia: No quiero abandonar la investigación.
+		Valentine: Entonces seguiremos trabajando juntos.
+		Sofia: Hasta encontrarlo.
+	else:
+		Sofia: Creo que necesito alejarme de todo esto.
+		Valentine: Entiendo.
+		Sofia: Gracias por ayudarme. Aunque las cosas no terminaran como esperaba.
+		Sofia abandonó lentamente la oficina.
+	Valentine guardó las figuras de papel dentro de una caja.
+	La verdad había salido a la luz, pero la justicia todavía estaba incompleta.
+	FINAL AGRIDULCE
+	EL PRECIO DE LA VERDAD
+	Caso parcialmente resuelto.
+else:
+	El desconocido sonrió.
+	Anonimo: Saber la verdad no significa poder demostrarla.
+	El hombre abandonó la bodega antes de que pudieran detenerlo.
+	leave Anonimo
+	Las cajas contenían documentos incompletos y registros que no permitían identificar claramente al responsable.
+	Las pruebas restantes no fueron suficientes para sostener la investigación.
+	Una semana después...
+	El caso quedó suspendido por falta de evidencias.
+	El hermano de Sofia decidió permanecer fuera de la ciudad.
+	Sofia: Estuvimos tan cerca...
+	Valentine: Cometimos errores.
+	Sofia: Y ahora todas esas personas tendrán que vivir sin respuestas.
+	Valentine: Podemos volver a intentarlo.
+	Sofia: Quizá algún día. Pero ahora necesito estar sola.
+	Sofia abandonó la oficina.
+	leave Sofia
+	Valentine permaneció sentado frente al expediente.
+	La lluvia volvió a golpear las ventanas.
+	Alguien deslizó un sobre por debajo de la puerta.
+	Valentine lo abrió lentamente.
+	Dentro había una nueva grulla de papel.
+	Esta vez no tenía ningún número.
+	Solo una frase.
+	Algunas verdades deben permanecer dobladas.
+	Valentine cerró los ojos.
+	El caso había terminado, pero los robos no.
+	FINAL MALO
+	UN CASO SIN CERRAR
+	Caso sin resolver.
+[end_timeline]

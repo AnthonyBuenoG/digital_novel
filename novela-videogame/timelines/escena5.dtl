@@ -1,44 +1,38 @@
-# ESCENA 5 - Sabado 10 de octubre, 5:00 pm (PROPUESTA, ajusta a tu gusto)
-# Final del juego: 3 finales segun Pistas y Confianza
-
-Valentine y Sofia entran al depósito de documentos. Los pasillos están en penumbra y el aire huele a papel viejo.
-Sofia: Casillero cuatrocientos diecisiete. Aquí está.
-Sofia abre la puerta de metal. Dentro hay una carpeta gruesa y, encima, un pájaro de papel con las alas abiertas.
-Valentine: Es el mismo que dejaron en mi auto.
-Sofia hojea la carpeta con las manos temblorosas.
-Sofia: Facturas, contratos... mi hermano descubrió que alguien movía dinero del juzgado. Y firmaba cada caso con una figura.
-Una sombra se mueve al fondo del pasillo. Un hombre con gorra baja el celular.
-Anonimo: Les dije que dejaran de buscar.
-Valentine pone a Sofia detrás de él.
-
-# ---- Decision final ----
-- Entregarle la carpeta a Sofia y decirle que corra a la salida.
-	set {Confianza} += 1
-	Sofia: No te voy a dejar solo.
-	Valentine: Confía en mí. Ve.
-- Enfrentar al hombre de la gorra: "Se acabó. Ya tenemos todo."
+A la mañana siguiente llegaron al antiguo depósito municipal.
+El edificio olía a humedad y papel envejecido.
+Sofia: Mi hermano trabajaba revisando documentos de este lugar.
+Valentine: Entonces tenía acceso a los archivos.
+Después de identificarse como detectives, consiguieron autorización para revisar su antiguo casillero.
+Encontraron una larga fila de compartimentos metálicos.
+Sofia: Cuatrocientos quince... cuatrocientos dieciséis...
+Valentine: Aquí está.
+Valentine introdujo la llave encontrada detrás del reloj.
+El casillero se abrió.
+Dentro había cuatro carpetas y varias fotografías.
+Sofia: Reconozco a estas personas.
+Valentine: Son las víctimas de los robos.
+Cada carpeta tenía una figura de origami dibujada en la portada.
+Valentine: Alguien llevaba un registro de las víctimas.
+Sofia: ¿Pero por qué?
+Valentine abrió una de las carpetas.
+Contenía documentos de propiedades y registros de transferencias.
+Valentine: Parece que alguien estaba modificando documentos para apropiarse de bienes ajenos.
+Sofia: ¿Y los robos?
+Valentine: Quizá buscaban recuperar los documentos originales que demostraban el fraude.
+- Fotografiar y comparar todos los documentos.
+	set {Pistas} += 2
+	Valentine: Las fechas coinciden con los robos.
+	Sofia: Tenemos una conexión real entre los casos.
+- Permitir que Sofia revise primero las carpetas.
+	set {Confianza} += 2
+	Sofia: Gracias por dejarme participar.
+	Valentine: Somos compañeros. Nunca lo olvides.
+- Revisar únicamente la carpeta del hermano.
 	set {Pistas} += 1
-	Anonimo: Eso lo decide quien tenga la carpeta.
-	Valentine: Entonces ya perdiste.
-- Tomar la carpeta y salir corriendo juntos por la puerta de atrás.
-	Sofia: ¡Por aquí!
-	Anonimo: ¡No se escapen!
-
-# ---- Final segun lo que hicieron en el juego ----
-if {Pistas} >= 3 and {Confianza} >= 3:
-	Sofia y Valentine alcanzan la calle y llaman a la fiscalía. Gracias a las pistas reunidas, la evidencia es suficiente.
-	Sofia (feliz): Lo logramos... por mi hermano.
-	Valentine: Lo logramos entre los dos.
-	FINAL BUENO: el caso se reabre y los culpables son arrestados.
-elif {Pistas} >= 2:
-	Escapan con la carpeta, pero el hombre de la gorra desaparece entre la gente.
-	Sofia: Tenemos las pruebas, pero él sigue libre.
-	Valentine: Esto todavía no termina.
-	FINAL AGRIDULCE: el caso avanza, pero los responsables siguen sueltos.
-else:
-	La carpeta queda incompleta y sin pistas suficientes, y el hombre de la gorra se les adelanta.
-	Sofia: Nos faltó información... ¿qué vamos a hacer ahora?
-	Valentine: Empezar de nuevo.
-	FINAL MALO: el caso se cierra sin culpables.
-
-FIN DEL JUEGO
+	Valentine: Empecemos por el caso que nos trajo aquí.
+En el fondo del casillero encontraron un documento firmado.
+Sofia reconoció inmediatamente la firma.
+Sofia: No... esto no puede ser.
+Valentine: ¿Qué sucede?
+Sofia: Es la firma de mi hermano.
+jump escena6/

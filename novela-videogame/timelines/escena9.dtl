@@ -1,0 +1,51 @@
+La puerta de la bodega estaba entreabierta.
+En el interior había cajas llenas de documentos y expedientes.
+Una figura conocida permanecía junto a una mesa.
+join Anonimo right
+Anonimo: Finalmente llegaron.
+Sofia: Tú organizaste todo esto.
+Anonimo: Tu hermano les contó una historia bastante conveniente, ¿verdad?
+Valentine: Tú eras el encargado del depósito.
+El desconocido guardó silencio.
+Valentine: Utilizabas los archivos para modificar documentos de propiedades.
+Valentine: Cuando alguien descubría el fraude, recuperabas las pruebas mediante los robos.
+Anonimo: Veo que hicieron su tarea.
+Sofia: ¿Por qué las figuras de papel?
+Anonimo: Cada figura identificaba un grupo de expedientes.
+Anonimo: Era una forma de marcar el trabajo terminado sin dejar nombres.
+Valentine: Hasta que el hermano de Sofia utilizó tu propio sistema para esconder las pruebas.
+Anonimo: Fue más inteligente de lo que esperaba.
+Sofia: ¿Por qué lo amenazaste?
+Anonimo: Porque decidió arrepentirse demasiado tarde.
+Sofia: Eso no justifica lo que hiciste.
+Anonimo: Entréguenme la libreta y podrán marcharse.
+Valentine: ¿Y los documentos de las víctimas?
+Anonimo: Mañana no quedará ninguno.
+Sofia miró a Valentine.
+Era el momento de tomar la última decisión.
+- Presentar las pruebas y solicitar la intervención de las autoridades.
+	set {Pistas} += 2
+	Valentine: Tenemos registros, fotografías y testimonios.
+	Valentine: No podrás hacer desaparecer todo.
+	Sofia: Se acabó.
+- Confiar en Sofia y permitirle dirigir la confrontación.
+	set {Confianza} += 2
+	Sofia: Mi hermano tendrá que responder por sus actos. Y tú también.
+	Valentine: Estoy contigo.
+- Entregar la libreta para evitar una confrontación.
+	set {Pistas} -= 2
+	set {Confianza} -= 1
+	Valentine: Ninguna prueba vale más que nuestras vidas.
+	Sofia: Espero que sepas lo que estás haciendo.
+El desconocido observó los documentos que lo rodeaban.
+if {Pistas} >= 7:
+	Anonimo: ¿Cuántas copias hicieron?
+	Valentine: Las suficientes para que esto no termine aquí.
+elif {Pistas} >= 4:
+	Anonimo: Tienen algunas pruebas. Pero demostrarlo será otra historia.
+	Valentine: No nos rendiremos.
+else:
+	Anonimo: Vinieron hasta aquí sin nada que pudiera detenerme.
+	Sofia: Valentine...
+La investigación había llegado a su momento decisivo.
+jump escena10/

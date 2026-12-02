@@ -1,0 +1,39 @@
+Sofia permaneció inmóvil frente al documento.
+Sofia: Mi hermano jamás haría algo así.
+Valentine: Una firma no nos cuenta toda la historia.
+Sofia: Pero aparece en varias transferencias.
+Valentine revisó las fechas de los documentos.
+Valentine: Al principio autorizaba movimientos. Después comenzó a registrar irregularidades.
+Sofia: ¿Estaba involucrado?
+Valentine: Posiblemente. Aunque parece que después intentó reunir pruebas contra alguien.
+Sofia cerró los ojos.
+Sofia: Durante meses pensé que estaba trabajando demasiado.
+Sofia: Nunca imaginé que estuviera metido en algo así.
+- Escuchar a Sofia y ayudarla a comprender la situación.
+	set {Confianza} += 2
+	Valentine: No eres responsable de las decisiones de tu hermano.
+	Sofia: Gracias por no juzgarme.
+- Analizar las firmas y los registros de autorización.
+	set {Pistas} += 2
+	Valentine: Hay otra firma que aparece en todas las operaciones.
+	Valentine: Pertenece al antiguo encargado del depósito.
+	Sofia: Entonces él podría ser quien organizaba todo.
+- Insistir en que su hermano también debe responder.
+	set {Confianza} -= 1
+	Valentine: Si participó, tendrá que asumir las consecuencias.
+	Sofia: Lo sé. Pero no necesitaba que me lo dijeras de esa manera.
+El teléfono de Sofia vibró.
+Había recibido un mensaje de su hermano.
+Sofia: Dice que no debimos abrir el casillero.
+Valentine: Pregúntale quién estaba detrás de las transferencias.
+Sofia escribió rápidamente.
+Pasaron varios minutos antes de recibir una respuesta.
+Sofia: Dice que fue el encargado del depósito.
+Sofia: Él lo obligó a seguir autorizando documentos después de descubrir el fraude.
+Valentine: Necesitamos demostrarlo.
+Sofia: También dice que alguien se encargaba de recuperar las pruebas de las víctimas.
+Valentine: El hombre de la gorra.
+Sofia: Hay otro mensaje.
+Valentine: Léelo.
+Sofia: El pájaro es la última salida.
+jump escena7/

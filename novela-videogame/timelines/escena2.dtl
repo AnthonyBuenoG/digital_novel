@@ -1,61 +1,41 @@
-# ESCENA 2 - Viernes 09 de octubre, 9:30 pm
-# Necesita que Confianza empiece en 0 (Proyecto > Configuración > Dialogic > Variables)
-
-# [background path="res://fondos/club.png" fade="1.0"]
-
-Sofía se encuentra con Valentine en el club tomando unos tragos. La música suena baja en la zona de la barra; hay luces ámbar y poca gente. Sofía ya tiene una copa casi vacía y no deja de girar el vaso entre los dedos.
-
-# ---- Apertura según la Decisión 1 ----
+El departamento permanecía exactamente como había quedado después del robo.
+Había cajones abiertos, papeles en el suelo y muebles desplazados.
+Sofia: No he querido tocar nada desde aquella noche.
 if {Confianza} >= 2:
-	Sofia se acerca a Valentine en cuanto lo ve y mira alrededor para asegurarse de que nadie los escucha.
-	Sofia: Sabía que contigo era diferente. Si esto se sabe en la oficina, te metes en problemas.
-	Valentine: Que se metan. Dime qué sabes y nos organizamos.
-	Sofia comparte datos que no le contó a nadie más.
-elif {Confianza} >= 1:
-	Sofia levanta la vista y sonríe a medias; sus hombros están menos tensos que en la oficina.
-	Sofia (feliz): Gracias por esta tarde. Nadie en la comisaría me trató como a una persona, solo como a "la familiar de la víctima".
-	Valentine: Eres más que eso. Cuéntame todo, desde el principio.
+	Sofia: Mi hermano siempre me contaba todo. No entiendo por qué esta vez decidió guardar silencio.
+	Valentine: Encontraremos una explicación.
+elif {Confianza} == 1:
+	Sofia: Espero que encontremos algo útil.
+	Valentine: Revisaremos cada detalle.
 else:
-	Sofia ni lo mira cuando se sienta. Pide otra copa antes de que Valentine alcance a pedir la suya.
-	Sofia: Casi no vengo. Esta tarde me hablaste como si estorbara.
-	Valentine: Fui duro... Estaba presionado, pero no debí gritarte.
-	Sofia: No, no está bien. Pero estoy aquí porque necesito tu ayuda, no una pelea. No me vuelvas a callar así\: estoy hablando por mi hermano y alguien tiene que escucharme.
-
-# ---- Desarrollo ----
-Sofia saca el origami de su bolso, lo deja sobre la barra con cuidado y lo mira como si pesara más de lo que parece.
-Sofia: Es una grulla. En la escena del robo de mi hermano había una igual, sobre la mesa de su estudio.
-Sofia: Leí los informes de los otros casos que salieron en las noticias. En todos aparece una figura distinta\: un zorro en el primero, un barco en el segundo...
-Valentine: Y la policía nunca lo relacionó.
-Sofia: Dijeron que era "una coincidencia". Hay tres casos. Tres figuras distintas. Eso no es una coincidencia.
-Sofia respira hondo y se termina la copa. Valentine nota que le tiemblan un poco las manos.
-Sofia: Dime qué quieres hacer. Yo ya no puedo quedarme esperando.
-
-# ---- Decisión 2 ----
-- Pedirle el origami y examinarlo con atención bajo la luz de la barra.
-	set {Pistas} += 1
-	Valentine toma la grulla y la inclina hacia la luz. Al desdoblar con cuidado una de las alas aparecen unos trazos finos de tinta.
-	Valentine: No es papel origami. Es papel de oficina, de buena calidad. Tiene una marca de agua y... mira, un número escrito a lápiz.
-	Sofia: ¿Un número? No lo vi. ¿Qué significa?
-	Valentine: Todavía no lo sé. Pero quien lo dejó quería que alguien lo encontrara.
-- Dejar el papel a un lado y preguntarle por su hermano: ¿en qué andaba metido?
-	set {Pistas} += 1
-	Sofia aparta la mirada. Por un momento parece que no va a contestar.
-	Sofia: Estaba raro desde hacía unas semanas. Trabajaba hasta tarde, no contestaba mis llamadas...
-	Sofia: La última vez que hablamos me dijo\: "Si me pasa algo, revisa lo que hay detrás del reloj".
-	Valentine: ¿Y has mirado detrás del reloj?
-	Sofia: No. No he podido volver a su casa desde esa noche. ¿Vendrías conmigo?
-- Pedir otra ronda y decirle que respire un momento: esta noche no hay que resolverlo todo.
+	Sofia: Te pido que respetes las cosas de mi hermano.
+	Valentine: Entendido. Solo buscaré evidencias.
+Valentine recorrió la habitación con la mirada.
+Sobre una pared descansaba un antiguo reloj detenido a las cuatro y diecisiete.
+Valentine: ¿Ese reloj siempre ha estado detenido?
+Sofia: No. Mi hermano lo cuidaba mucho.
+Valentine retiró el reloj de la pared.
+Detrás había un sobre amarillento sujeto con cinta.
+Sofia: ¿Qué contiene?
+Dentro encontraron una llave metálica y un pequeño zorro de papel.
+Valentine: Otra figura.
+Sofia: Pero el zorro apareció en uno de los robos anteriores.
+Valentine: Exactamente. Alguien está conectando los casos.
+- Examinar cuidadosamente el zorro.
+	set {Pistas} += 2
+	Valentine: Tiene un número escrito. Es un uno.
+	Valentine: Además, el papel tiene parte de un sello azul.
+	Sofia: Parece un sello de alguna institución.
+- Preguntarle a Sofia por los hábitos de su hermano.
 	set {Confianza} += 1
-	Valentine hace una seña al barman y desliza una copa hacia Sofia. Ella suelta una risa corta y cansada.
-	Sofia (feliz): Eres la primera persona en una semana que no me pregunta cómo estoy.
-	Valentine: Porque ya lo sé. Hoy no estás sola; mañana nos ponemos a trabajar.
-	Sofia se relaja, apoya la barbilla en la mano y por primera vez sonríe de verdad. Desde una mesa al fondo, un hombre con gorra baja el celular y los observa un segundo más.
-
-# ---- Cierre ----
-El celular de Valentine vibra sobre la barra\: un número desconocido. Es una foto\: otra figura de papel, un pájaro de alas abiertas, colocada sobre la puerta de su auto.
-Anonimo: Dejen de buscar.
-Sofia lee el mensaje por encima del hombro de Valentine. El color se le va del rostro.
-Sofia: Nos están viendo, Valentine. Saben dónde estamos.
-Valentine: (en voz baja) Quédate cerca de mí. Salimos por la puerta de atrás.
-
-jump escena4/
+	Sofia: Últimamente llegaba tarde del trabajo y revisaba constantemente una libreta.
+	Valentine: Puede que allí esté la respuesta.
+- Guardar los objetos y continuar buscando.
+	Valentine: Los examinaremos después.
+	Sofia: Espero que no estemos pasando algo por alto.
+Sofia observó una pequeña mesa junto a la ventana.
+Sofia: ¡La libreta!
+Valentine: ¿La que utilizaba tu hermano?
+Sofia: Sí. Siempre la llevaba consigo.
+Valentine: Veamos qué estaba intentando ocultar.
+jump escena3/

@@ -1,23 +1,48 @@
-# ESCENA 1 - Viernes 09 de octubre, 5:30 pm
-# (cambia las rutas res://sounds/... por tus archivos reales)
-
-
-Una mujer entra a la oficina de los detectives, se sienta melancólicamente y se queda mirando la pantalla del ordenador. Después suspira y se acerca al escritorio de Valentine.
-
-Sofia: Tenemos que hacer algo. ¡Sabes que no fue un simple robo!
-Sofia: Lo que le pasó a mi hermano está relacionado con los otros casos. Encontré esto en la escena del crimen.
-# Aquí muestra la imagen del origami (evento Background o Portrait)
-
-- Darle una palmada en el hombro y ayudarla a controlar sus emociones.
+set {Confianza} = 0
+set {Pistas} = 0
+La lluvia golpeaba las ventanas de la oficina.
+Era una de esas noches en las que la ciudad parecía esconder más secretos de los habituales.
+Valentine: Otro día sin respuestas...
+Tres golpes interrumpieron el silencio.
+Valentine: Adelante.
+join Sofia left
+Sofia: ¿Detective Valentine?
+Valentine: Depende de quién pregunte.
+Sofia: Soy Sofia. También soy detective, aunque esta vez el caso es personal.
+Valentine: Te escucho.
+Sofia: Hace tres días entraron en el departamento de mi hermano.
+Sofia: Le robaron documentos, dinero y algunas pertenencias.
+Valentine: ¿La policía encontró algo?
+Sofia: Nada. Excepto esto.
+Sofia colocó una pequeña grulla de papel sobre el escritorio.
+Valentine: ¿Origami?
+Sofia: No es la primera vez que aparece uno.
+Sofia: Encontré otros tres casos con figuras similares. Un zorro, un barco y un pájaro.
+Valentine: Cuatro robos. Cuatro figuras diferentes.
+Sofia: Mi hermano está demasiado asustado para hablar. Se marchó de la ciudad y apenas responde mis mensajes.
+Sofia: Necesito descubrir qué está pasando.
+- Tranquilizar a Sofia y ofrecerle ayuda.
 	set {Confianza} += 1
-	Sofia: (suspira) Gracias... necesitaba que alguien me escuchara.
-- ¡SOFIA! Deja que los encargados del caso hagan su trabajo.
+	Valentine: No tendrás que enfrentarte a esto sola.
+	Sofia: Gracias. Necesitaba escuchar eso.
+- Cuestionar las intenciones de su hermano.
 	set {Confianza} -= 1
-	Sofia: ¿Eso es todo lo que vas a decir?
-- (Valentine se pone serio) Tienes razón, hay que hacer algo extraoficialmente.
+	Valentine: Quizá tu hermano sabe más de lo que te ha contado.
+	Sofia: Vine buscando ayuda, no acusaciones.
+- Proponer que investiguen juntos como compañeros.
 	set {Confianza} += 2
-	Sofia: Sabía que podía contar contigo.
-
-Sofia: Te invito a un trago a la noche para hablar más al respecto.
-
+	Valentine: Tú conoces a tu hermano y yo conozco este tipo de casos. Trabajaremos juntos.
+	Sofia: Entonces tenemos un trato.
+Valentine giró cuidadosamente la figura de papel.
+En uno de sus dobleces había algo escrito a lápiz.
+Valentine: Espera... hay un número.
+Sofia: ¿Qué número?
+Valentine: Cuatro.
+Sofia: ¿Crees que significa algo?
+Valentine: Todavía no lo sé.
+Sofia: Antes de marcharse, mi hermano me dijo una frase muy extraña.
+Valentine: ¿Cuál?
+Sofia: Que buscara lo que hay detrás del reloj.
+Valentine tomó su abrigo.
+Valentine: Llévame a su departamento.
 jump escena2/
