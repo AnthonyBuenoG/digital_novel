@@ -1,0 +1,77 @@
+do Dialogic.Choices.set("use_input_action", false)
+do Dialogic.Choices.set("autofocus_first_choice", false)
+[background arg="res://fondos/callejon.webp" fade="0.0"]
+Valentine y Sofia salieron del edificio.
+audio "res://sounds/pasos.wav"
+La lluvia había disminuido, pero las calles continuaban casi vacías.
+Sofia (sorprendida): Es ese hombre. El de la gorra.
+Valentine (alerta): Lo veo.
+El desconocido se detuvo bajo una farola.
+join Anonimo right
+Anonimo: Deberían regresar a casa.
+Sofia (confundida): ¿Quién eres?
+Anonimo: Alguien que sabe cuándo dejar de hacer preguntas.
+Valentine (alerta): ¿Nos estabas vigilando?
+Valentine notó que el desconocido llevaba una credencial antigua, parcialmente oculta bajo su abrigo.
+Sofia (confundida): ¿Trabajas en el depósito?
+Anonimo: Trabajaba con gente que creía que los papeles valían más que las personas.
+Valentine (confundido): Hablas como si conocieras a las víctimas.
+Anonimo: Conozco sus expedientes. Eso no es lo mismo.
+Anonimo: No todo lo que parece un robo lo es.
+Sofia (confundida): ¿Qué sabes sobre mi hermano?
+Anonimo: Pregúntale por qué conservó la libreta.
+Sofia dio un paso hacia el desconocido.
+Selecciona una opción para continuar.
+- Interrogar al desconocido sobre los origamis.
+	set {Pistas} += 1
+	Valentine (cuestionando): ¿Qué significan las figuras?
+	Anonimo: Las figuras identifican los expedientes. No son simples adornos.
+	Valentine (confundido): ¿Expedientes de qué?
+	Anonimo: Eso tendrán que descubrirlo.
+- Mantener a Sofia alejada del peligro.
+	set {Confianza} += 2
+	Valentine (alerta): Sofia, mantente cerca de mí.
+	Sofia (confundida): No quiero que te ocurra nada tampoco.
+- Acusar directamente al desconocido.
+	set {Confianza} -= 1
+	Valentine (alerta): Tú eres el responsable de los robos.
+	Anonimo: Acusar sin pruebas. Qué decepcionante.
+	Sofia (confundida): Valentine, todavía no sabemos quién es.
+Sofia (cuestionando): Si quieres ayudarnos, dinos tu nombre.
+Anonimo: Los nombres son precisamente el problema.
+Selecciona una opción para continuar.
+- Preguntar por la credencial sin acusarlo.
+	set {Pistas} += 1
+	Anonimo: Esa credencial ya no sirve. Me retiraron del puesto hace meses.
+	Valentine (confundido): Entonces podemos comprobar cuándo dejaste de trabajar allí.
+- Dejar que Sofia conduzca el interrogatorio.
+	set {Confianza} += 1
+	Sofia (confundida): No te pido que confíes en nosotros. Te pido que dejes de amenazar a mi familia.
+	Anonimo: Tu hermano hizo sus propias elecciones.
+- Mostrarle la libreta para provocar una reacción.
+	set {Pistas} -= 1
+	Anonimo: Así que todavía la tienen.
+	Sofia (cuestionando): No debimos revelarle eso.
+if {Confianza} >= 5:
+	Sofia (confundida): Valentine, no lo sigamos. Tenemos una dirección y podemos comprobarla juntos.
+else:
+	Valentine (alerta): No vamos a perseguirlo sin saber quién es.
+Anonimo: Si encuentran lo que buscan, no confíen en la primera versión de la historia.
+El hombre dejó caer una figura de papel. Sofia reconoció el número a lápiz antes de que él se alejara.
+audio "res://sounds/papel.wav"
+leave Anonimo
+Después desapareció entre las calles.
+audio "res://sounds/pasos.wav"
+Sofia recogió la figura.
+Sofia (normal): Es un barco.
+Valentine (normal): El tercer origami.
+En su interior había un siete escrito a lápiz.
+audio "res://sounds/pista.wav"
+Sofia (sorprendida): Entonces el número es definitivamente 417.
+Valentine (confundido): El barco tiene una marca azul. Pero el siete parece añadido después.
+Sofia (confundida): ¿Por qué nos lo entregó?
+Valentine (confundido): Tal vez quiere que encontremos algo. O que dejemos de buscar en otro lugar.
+Sofia (cuestionando): No pienso dejar que él decida qué versión de la historia creemos.
+Valentine (alerta): Entonces mañana comprobaremos los hechos.
+Valentine (confundido): Tenemos que llegar al depósito.
+jump escena5/

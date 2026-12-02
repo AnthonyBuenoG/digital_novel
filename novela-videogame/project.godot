@@ -14,6 +14,10 @@ config/name="juegonovelz"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
+[audio]
+
+general/text_to_speech=true
+
 [autoload]
 
 Dialogic="*uid://ds2q0uclmolvu"
@@ -26,8 +30,15 @@ directories/dch_directory={
 "Valentine": "res://Valentine.dch"
 }
 directories/dtl_directory={
+"escena10": "res://timelines/escena10.dtl",
 "escena2": "res://timelines/escena2.dtl",
 "escena3": "res://timelines/escena3.dtl",
+"escena4": "res://timelines/escena4.dtl",
+"escena5": "res://timelines/escena5.dtl",
+"escena6": "res://timelines/escena6.dtl",
+"escena7": "res://timelines/escena7.dtl",
+"escena8": "res://timelines/escena8.dtl",
+"escena9": "res://timelines/escena9.dtl",
 "start": "res://timelines/start.dtl"
 }
 layout/style_directory={

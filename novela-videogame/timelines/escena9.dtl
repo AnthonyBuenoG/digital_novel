@@ -1,0 +1,84 @@
+do Dialogic.Choices.set("use_input_action", false)
+do Dialogic.Choices.set("autofocus_first_choice", false)
+[background arg="res://fondos/bodega.webp" fade="0.0"]
+audio "res://sounds/puerta.wav"
+La puerta de la bodega estaba entreabierta.
+En el interior había cajas llenas de documentos y expedientes.
+audio "res://sounds/pasos.wav"
+Una figura conocida permanecía junto a una mesa.
+join Anonimo right
+Anonimo: Finalmente llegaron.
+Sofia (confundida): Tú organizaste todo esto.
+Anonimo: Tu hermano les contó una historia bastante conveniente, ¿verdad?
+Valentine (confundido): Tú eras el encargado del depósito.
+El desconocido guardó silencio.
+Valentine (cuestionando): Utilizabas los archivos para modificar documentos de propiedades.
+Valentine (confundido): Cuando alguien descubría el fraude, recuperabas las pruebas mediante los robos.
+Anonimo: Veo que hicieron su tarea.
+Anonimo: ¿Sabes cuántas veces intenté convencer a tu hermano de que dejara de guardar copias?
+Sofia (cuestionando): ¿Y cuando no lo hizo, mandaste registrar su casa?
+Anonimo: Los originales pertenecían al archivo. Yo solo recuperaba lo que consideraba mío.
+Valentine (alerta): Las propiedades pertenecían a las víctimas, no al archivo.
+Selecciona una opción para continuar.
+- Contrastar su versión con las fechas de las transferencias.
+	set {Pistas} += 2
+	Valentine (alerta): Los robos ocurrieron después de las reclamaciones. No recuperabas archivos extraviados, eliminabas pruebas.
+	Anonimo: Las fechas pueden interpretarse de muchas maneras.
+- Permitir que Sofia le pregunte por las víctimas.
+	set {Confianza} += 2
+	Sofia (confundida): ¿Alguna vez pensaste en la gente que perdió su casa?
+	Anonimo: Yo no elegía quién tenía dinero para defenderse.
+- Discutir sin presentar ninguna evidencia.
+	set {Confianza} -= 1
+	Anonimo: Tu indignación no demuestra nada.
+if {Pistas} >= 10:
+	Valentine (alerta): Tenemos copias suficientes para que un perito compare las firmas y los sellos.
+elif {Pistas} >= 5:
+	Valentine (confundido): Tenemos registros que justifican una investigación formal.
+else:
+	Valentine (alerta): Todavía necesitamos preservar los originales.
+Sofia (confundida): ¿Por qué las figuras de papel?
+audio "res://sounds/pista.wav"
+Anonimo: Cada figura identificaba un grupo de expedientes.
+Anonimo: Era una forma de marcar el trabajo terminado sin dejar nombres.
+Valentine (alerta): Hasta que el hermano de Sofia utilizó tu propio sistema para esconder las pruebas.
+Anonimo: Fue más inteligente de lo que esperaba.
+Sofia (confundida): ¿Por qué lo amenazaste?
+Anonimo: Porque decidió arrepentirse demasiado tarde.
+Sofia (confundida): Eso no justifica lo que hiciste.
+Anonimo: Entréguenme la libreta y podrán marcharse.
+Valentine (confundido): ¿Y los documentos de las víctimas?
+Anonimo: Mañana no quedará ninguno.
+Sofia miró a Valentine.
+audio "res://sounds/pista.wav"
+Era el momento de tomar la última decisión.
+Selecciona una opción para continuar.
+- Presentar las pruebas y solicitar la intervención de las autoridades.
+	set {Pistas} += 2
+	Valentine (alerta): Tenemos registros, fotografías y testimonios.
+	Valentine (alerta): No podrás hacer desaparecer todo.
+	Sofia (feliz): Se acabó.
+- Confiar en Sofia y permitirle dirigir la confrontación.
+	set {Confianza} += 2
+	Sofia (confundida): Mi hermano tendrá que responder por sus actos. Y tú también.
+	Valentine (feliz): Estoy contigo.
+- Entregar la libreta para evitar una confrontación.
+	set {Pistas} -= 2
+	set {Confianza} -= 1
+	Valentine (triste): Ninguna prueba vale más que nuestras vidas.
+	Sofia (triste): Espero que sepas lo que estás haciendo.
+Sofia (confundida): No voy a arriesgar nuestra vida por una libreta.
+Valentine (confundido): Tampoco yo. Mantengamos la distancia y esperemos el apoyo.
+El desconocido miró hacia la salida. El sonido de un vehículo se escuchó en el exterior.
+El desconocido observó los documentos que lo rodeaban.
+if {Pistas} >= 12:
+	Anonimo: ¿Cuántas copias hicieron?
+	Valentine (confundido): Las suficientes para que esto no termine aquí.
+elif {Pistas} >= 6:
+	Anonimo: Tienen algunas pruebas. Pero demostrarlo será otra historia.
+	Valentine (cuestionando): No nos rendiremos.
+else:
+	Anonimo: Vinieron hasta aquí sin nada que pudiera detenerme.
+	Sofia (confundida): Valentine...
+La investigación había llegado a su momento decisivo.
+jump escena10/

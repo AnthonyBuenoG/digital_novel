@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c2hjsy2fuhma2"
-path="res://.godot/imported/detectives.jpeg-8b627f4783ec5246a04810006c46a356.ctex"
+uid="uid://35m5c1mbfgb6"
+path="res://.godot/imported/bodega.webp-048aa8c0eefac4db867eadf4f91988e5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://fondos/detectives.jpeg"
-dest_files=["res://.godot/imported/detectives.jpeg-8b627f4783ec5246a04810006c46a356.ctex"]
+source_file="res://fondos/bodega.webp"
+dest_files=["res://.godot/imported/bodega.webp-048aa8c0eefac4db867eadf4f91988e5.ctex"]
 
 [params]
 

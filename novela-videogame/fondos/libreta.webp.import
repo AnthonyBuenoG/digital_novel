@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c3wowwhbbckf1"
-path="res://.godot/imported/casa.jpeg-ce5fd3716e7e0d036b329e37c72857c5.ctex"
+uid="uid://lgwgyums33gg"
+path="res://.godot/imported/libreta.webp-71ea9fac97d373115919af51a41e0d41.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://fondos/casa.jpeg"
-dest_files=["res://.godot/imported/casa.jpeg-ce5fd3716e7e0d036b329e37c72857c5.ctex"]
+source_file="res://fondos/libreta.webp"
+dest_files=["res://.godot/imported/libreta.webp-71ea9fac97d373115919af51a41e0d41.ctex"]
 
 [params]
 

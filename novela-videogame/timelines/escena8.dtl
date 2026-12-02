@@ -1,0 +1,64 @@
+do Dialogic.Choices.set("use_input_action", false)
+do Dialogic.Choices.set("autofocus_first_choice", false)
+[background arg="res://fondos/advertencia.webp" fade="0.0"]
+audio "res://sounds/papel.wav"
+Valentine desplegó cuidadosamente el pájaro.
+En su interior había un mensaje.
+Sofia (cuestionando): Traigan la libreta a la bodega esta noche. Vengan solos.
+Valentine (alerta): Parece que hemos llamado demasiado la atención.
+Sofia (confundida): ¿Crees que sea el hombre de la gorra?
+Valentine (alerta): Es probable.
+Sofia (cuestionando): ¿Qué hacemos?
+Valentine observó las fotografías almacenadas en su teléfono.
+Selecciona una opción para continuar.
+- Enviar copias de las pruebas a las autoridades.
+	set {Pistas} += 2
+	Valentine (confundido): Si algo ocurre, las pruebas no desaparecerán con nosotros.
+	Sofia (triste): Buena idea. Así podrán continuar la investigación.
+- Preparar un plan junto con Sofia.
+	set {Confianza} += 2
+	Valentine (confundido): No tomaremos ninguna decisión sin consultar al otro.
+	Sofia (triste): Prométeme que saldremos juntos de esto.
+	Valentine (feliz): Te lo prometo.
+- Acudir inmediatamente para no perder la oportunidad.
+	set {Confianza} -= 1
+	Valentine (alerta): Tenemos que irnos ahora.
+	Sofia (confundida): ¿Sin avisarle a nadie? No me gusta esto.
+Valentine (feliz): Independientemente de lo que decidamos, dejaré registrada la dirección y solicitaré apoyo. No entraremos para detenerlo nosotros solos.
+Sofia (confundida): De acuerdo. Pero no sabemos cuánto tardarán en responder.
+audio "res://sounds/notificacion.wav"
+El teléfono mostró la confirmación de recepción de la solicitud.
+Selecciona una opción para continuar.
+- Adjuntar un índice de evidencias y los datos del encargado.
+	set {Pistas} += 2
+	Valentine (triste): Así podrán verificar rápidamente qué documentos necesitamos preservar.
+- Acordar con Sofia que cualquiera puede cancelar el encuentro.
+	set {Confianza} += 2
+	Sofia (normal): Si algo sale mal, nos retiramos. Ninguno se queda atrás.
+- Enviar solamente la ubicación, sin organizar el expediente.
+	Valentine (feliz): Al menos sabrán dónde estamos.
+if {Pistas} >= 10:
+	Valentine (feliz): El expediente ya contiene suficientes elementos para que investiguen de inmediato.
+elif {Pistas} >= 5:
+	Valentine (alerta): Tendrán que revisar varios detalles antes de intervenir.
+else:
+	Valentine (feliz): Por ahora la solicitud es principalmente preventiva.
+Sofia sostuvo la libreta entre sus manos.
+if {Confianza} >= 5:
+	Sofia (confundida): Al principio pensé que tendría que resolver esto sola.
+	Sofia (feliz): Me alegra haber encontrado a alguien en quien confiar.
+	Valentine (feliz): Todavía nos queda trabajo, compañera.
+else:
+	Sofia (feliz): Cuando termine todo esto, necesito hablar con mi hermano.
+	Valentine (alerta): Primero debemos asegurarnos de que podamos cerrar el caso.
+Sofia (triste): Cuando esto termine, no sé si podré mirar a mi hermano igual.
+Valentine (cuestionando): No tienes que decidirlo esta noche.
+Sofia (normal): Gracias. Por lo menos sé que las víctimas merecen algo mejor que nuestro silencio.
+Valentine cerró el expediente y apagó la lámpara.
+La noche cayó sobre la ciudad.
+audio "res://sounds/pasos.wav"
+Ambos se dirigieron hacia la dirección anotada en la libreta.
+Al llegar encontraron una luz encendida dentro de la bodega.
+Valentine (feliz): Es aquí.
+Sofia (feliz): Terminemos lo que empezamos.
+jump escena9/

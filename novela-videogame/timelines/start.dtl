@@ -1,16 +1,85 @@
-[background arg="res://fondos/detectives.jpeg" fade="0.0"]
-Viernes 09 de octubre - 5\:30
-Mujer enta a la oficina de los detectives, se sienta melancólicamente y se queda mirando a la pantalla del ordenador, después suspira y se aproxima hacia el escritorio de Valentine.
-Sofia (normal): Tenemos que hacer algo ¡Sabes que no fue un simple robo!
-Sofia (confundida): Lo que le pasó a mi hermano está relacionado con los otros casos. Encontré esto en la escena del crimen (imagen del origami de papel)
-- Darle una palmada en el hombro y ayudarla a controlar sus emociones
-	set {Confianza} += 1.0
-	set {Decision1} = 1.0
-- ¡SOFIA! deja que los encargados del caso hagan su trabajo.
-	set {Confianza} -= 1.0
-	set {Decision1} = 2.0
-- (Valentine se pone serio) Tienes razón, hay que hacer algo extraoficialmenteeeeeee.
-	set {Confianza} += 2.0
-	set {Decision1} = 3.0
-Sofia (feliz): Te invito a un trago a la noche para hablar más al respecto
+do Dialogic.Choices.set("use_input_action", false)
+do Dialogic.Choices.set("autofocus_first_choice", false)
+[background arg="res://fondos/oficina_lluvia.webp" fade="0.0"]
+set {Confianza} = 0
+set {Pistas} = 0
+La lluvia golpeaba las ventanas de la oficina.
+Era una de esas noches en las que la ciudad parecía esconder más secretos de los habituales.
+Valentine (normal): Otro día sin respuestas...
+Tres golpes interrumpieron el silencio.
+audio "res://sounds/puerta.wav"
+audio "res://sounds/puerta.wav"
+audio "res://sounds/puerta.wav"
+Valentine: Adelante.
+join Sofia (normal) left
+Sofia (normal): ¿Detective Valentine?
+Valentine (confundido): Depende de quién pregunte.
+Sofia (confundida): Soy Sofia. También soy detective, aunque esta vez el caso es personal.
+Valentine (alerta): Te escucho.
+Sofia (normal): Hace tres días entraron en el departamento de mi hermano.
+Sofia (triste): Le robaron documentos, dinero y algunas pertenencias.
+Sofia sacó una fotografía de su bolsillo. Mostraba una puerta abierta y un cajón vacío.
+Sofia (feliz): Mi hermano guardaba dinero en la cocina. No tocaron ese dinero. Se llevaron el que estaba junto a sus documentos.
+Valentine (cuestionando): Quizá el dinero solo servía para aparentar un robo común.
+Sofia (enojada): Eso pensé. Pero mi superior me apartó del caso por ser familiar de la víctima.
+Valentine (confundido): Y por eso necesitas a alguien externo.
+Sofia (triste): Necesito a alguien que no dé por cerrado el expediente antes de leerlo.
+Valentine (cuestionando): ¿La policía encontró algo?
+Sofia (triste): Nada. Excepto esto.
+Sofia colocó una pequeña grulla de papel sobre el escritorio.
+audio "res://sounds/papel.wav"
+Valentine (confundido): ¿Origami?
+Sofia (confundida): No es la primera vez que aparece uno.
+Sofia (confundida): Encontré otros tres casos con figuras similares. Un zorro, un barco y un pájaro.
+Valentine (confundido): Cuatro robos. Cuatro figuras diferentes.
+Sofia (triste): Mi hermano está demasiado asustado para hablar. Se marchó de la ciudad y apenas responde mis mensajes.
+Sofia (cuestionando): Necesito descubrir qué está pasando.
+Selecciona una opción para continuar.
+- Tranquilizar a Sofia y ofrecerle ayuda.
+	set {Confianza} += 1
+	Valentine (normal): No tendrás que enfrentarte a esto sola.
+	Sofia (feliz): Gracias. Necesitaba escuchar eso.
+- Cuestionar las intenciones de su hermano.
+	set {Confianza} -= 1
+	Valentine (confundido): Quizá tu hermano sabe más de lo que te ha contado.
+	Sofia (enojada): Vine buscando ayuda, no acusaciones.
+- Proponer que investiguen juntos como compañeros.
+	set {Confianza} += 2
+	Valentine (normal): Tú conoces a tu hermano y yo conozco este tipo de casos. Trabajaremos juntos.
+	Sofia (feliz): Entonces tenemos un trato.
+Valentine giró cuidadosamente la figura de papel.
+En uno de sus dobleces había algo escrito a lápiz.
+Valentine (confundido): Espera... hay un número.
+audio "res://sounds/pista.wav"
+Sofia (confundida): ¿Qué número?
+Valentine (confundido): Cuatro.
+Sofia (confundida): ¿Crees que significa algo?
+Valentine (confundido): Todavía no lo sé.
+Sofia (triste): Antes de marcharse, mi hermano me dijo una frase muy extraña.
+Valentine (confundido): ¿Cuál?
+Sofia (confundida): Que buscara lo que hay detrás del reloj.
+Valentine abrió un expediente nuevo y escribió la fecha.
+Sofia (normal): ¿Qué vas a investigar primero?
+Selecciona una opción para continuar.
+- Comparar los informes de los cuatro robos.
+	set {Pistas} += 1
+	Valentine (normal): En todos faltan documentos, pero los objetos de mayor valor permanecen intactos.
+	Sofia (confundida): Entonces buscaban algo concreto.
+- Preguntar por la última conversación con su hermano.
+	set {Confianza} += 1
+	Sofia (triste): Me pidió perdón. Pensé que era por olvidar mi cumpleaños.
+	Valentine (normal): No tienes que interpretar aquella conversación tú sola.
+- Dar por hecho que se trata de una banda de ladrones.
+	Valentine (feliz): Empezaremos por los objetos robados.
+	Sofia (normal): No olvides que las figuras son lo único que une los casos.
+if {Confianza} >= 2:
+	Sofia (normal): Hay algo que no puse en el informe. Mi hermano tenía miedo de que alguien del trabajo lo encontrara.
+	Valentine (alerta): Lo tendré presente.
+else:
+	Sofia (normal): Prefiero hablar de los detalles cuando estemos allí.
+	Valentine (normal): Está bien.
+Valentine (alerta): No prometo que la verdad sea agradable. Solo que no dejaré de buscarla.
+Sofia (confundida): Eso es suficiente.
+Valentine tomó su abrigo.
+Valentine (normal): Llévame a su departamento.
 jump escena2/
