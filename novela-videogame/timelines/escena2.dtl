@@ -19,12 +19,12 @@ else:
 	Sofia ni lo mira cuando se sienta. Pide otra copa antes de que Valentine alcance a pedir la suya.
 	Sofia: Casi no vengo. Esta tarde me hablaste como si estorbara.
 	Valentine: Fui duro... Estaba presionado, pero no debí gritarte.
-	Sofia: No, no está bien. Pero estoy aquí porque necesito tu ayuda, no una pelea. No me vuelvas a callar así: estoy hablando por mi hermano y alguien tiene que escucharme.
+	Sofia: No, no está bien. Pero estoy aquí porque necesito tu ayuda, no una pelea. No me vuelvas a callar así\: estoy hablando por mi hermano y alguien tiene que escucharme.
 
 # ---- Desarrollo ----
 Sofia saca el origami de su bolso, lo deja sobre la barra con cuidado y lo mira como si pesara más de lo que parece.
 Sofia: Es una grulla. En la escena del robo de mi hermano había una igual, sobre la mesa de su estudio.
-Sofia: Leí los informes de los otros casos que salieron en las noticias. En todos aparece una figura distinta: un zorro en el primero, un barco en el segundo...
+Sofia: Leí los informes de los otros casos que salieron en las noticias. En todos aparece una figura distinta\: un zorro en el primero, un barco en el segundo...
 Valentine: Y la policía nunca lo relacionó.
 Sofia: Dijeron que era "una coincidencia". Hay tres casos. Tres figuras distintas. Eso no es una coincidencia.
 Sofia respira hondo y se termina la copa. Valentine nota que le tiemblan un poco las manos.
@@ -41,7 +41,7 @@ Sofia: Dime qué quieres hacer. Yo ya no puedo quedarme esperando.
 	set {Pistas} += 1
 	Sofia aparta la mirada. Por un momento parece que no va a contestar.
 	Sofia: Estaba raro desde hacía unas semanas. Trabajaba hasta tarde, no contestaba mis llamadas...
-	Sofia: La última vez que hablamos me dijo: "Si me pasa algo, revisa lo que hay detrás del reloj".
+	Sofia: La última vez que hablamos me dijo\: "Si me pasa algo, revisa lo que hay detrás del reloj".
 	Valentine: ¿Y has mirado detrás del reloj?
 	Sofia: No. No he podido volver a su casa desde esa noche. ¿Vendrías conmigo?
 - Pedir otra ronda y decirle que respire un momento: esta noche no hay que resolverlo todo.
@@ -52,10 +52,10 @@ Sofia: Dime qué quieres hacer. Yo ya no puedo quedarme esperando.
 	Sofia se relaja, apoya la barbilla en la mano y por primera vez sonríe de verdad. Desde una mesa al fondo, un hombre con gorra baja el celular y los observa un segundo más.
 
 # ---- Cierre ----
-El celular de Valentine vibra sobre la barra: un número desconocido. Es una foto: otra figura de papel, un pájaro de alas abiertas, colocada sobre la puerta de su auto.
+El celular de Valentine vibra sobre la barra\: un número desconocido. Es una foto\: otra figura de papel, un pájaro de alas abiertas, colocada sobre la puerta de su auto.
 Anonimo: Dejen de buscar.
 Sofia lee el mensaje por encima del hombro de Valentine. El color se le va del rostro.
 Sofia: Nos están viendo, Valentine. Saben dónde estamos.
 Valentine: (en voz baja) Quédate cerca de mí. Salimos por la puerta de atrás.
 
-jump escena3/
+jump escena4/
