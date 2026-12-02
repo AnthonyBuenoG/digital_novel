@@ -1,16 +1,29 @@
-[background arg="res://fondos/detectives.jpeg" fade="0.0"]
-Viernes 09 de octubre - 5\:30
-Mujer enta a la oficina de los detectives, se sienta melancólicamente y se queda mirando a la pantalla del ordenador, después suspira y se aproxima hacia el escritorio de Valentine.
-Sofia (normal): Tenemos que hacer algo ¡Sabes que no fue un simple robo!
-Sofia (confundida): Lo que le pasó a mi hermano está relacionado con los otros casos. Encontré esto en la escena del crimen (imagen del origami de papel)
-- Darle una palmada en el hombro y ayudarla a controlar sus emociones
-	set {Confianza} += 1.0
-	set {Decision1} = 1.0
-- ¡SOFIA! deja que los encargados del caso hagan su trabajo.
-	set {Confianza} -= 1.0
-	set {Decision1} = 2.0
-- (Valentine se pone serio) Tienes razón, hay que hacer algo extraoficialmenteeeeeee.
-	set {Confianza} += 2.0
-	set {Decision1} = 3.0
-Sofia (feliz): Te invito a un trago a la noche para hablar más al respecto
+# ESCENA 1 - Viernes 09 de octubre, 5:30 pm
+# (cambia las rutas res://sounds/... por tus archivos reales)
+
+[audio channel="music" path="res://sounds/musica_oficina.mp3" volume="-8" fade="2.0" loop="true"]
+[audio channel="sfx" path="res://sounds/puerta.wav" volume="-4"]
+
+Una mujer entra a la oficina de los detectives, se sienta melancólicamente y se queda mirando la pantalla del ordenador. Después suspira y se acerca al escritorio de Valentine.
+
+Sofia: Tenemos que hacer algo. ¡Sabes que no fue un simple robo!
+Sofia: Lo que le pasó a mi hermano está relacionado con los otros casos. Encontré esto en la escena del crimen.
+# Aquí muestra la imagen del origami (evento Background o Portrait)
+
+- Darle una palmada en el hombro y ayudarla a controlar sus emociones.
+	[audio channel="sfx" path="res://sounds/seleccion.wav" volume="-6"]
+	set {Confianza} += 1
+	Sofia: (suspira) Gracias... necesitaba que alguien me escuchara.
+- ¡SOFIA! Deja que los encargados del caso hagan su trabajo.
+	[audio channel="sfx" path="res://sounds/seleccion.wav" volume="-6"]
+	set {Confianza} -= 1
+	Sofia: ¿Eso es todo lo que vas a decir?
+- (Valentine se pone serio) Tienes razón, hay que hacer algo extraoficialmente.
+	[audio channel="sfx" path="res://sounds/seleccion.wav" volume="-6"]
+	set {Confianza} += 2
+	Sofia: Sabía que podía contar contigo.
+
+Sofia: Te invito a un trago a la noche para hablar más al respecto.
+
+[audio channel="music" fade="2.0"]
 jump escena2/
