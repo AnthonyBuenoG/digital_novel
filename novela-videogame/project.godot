@@ -14,13 +14,13 @@ config/name="juegonovelz"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
-[autoload]
-
-Dialogic="*uid://ds2q0uclmolvu"
-
 [audio]
 
 general/text_to_speech=true
+
+[autoload]
+
+Dialogic="*uid://ds2q0uclmolvu"
 
 [dialogic]
 

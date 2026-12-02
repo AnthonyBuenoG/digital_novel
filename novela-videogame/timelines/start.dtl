@@ -4,7 +4,6 @@ do Dialogic.Choices.set("autofocus_first_choice", false)
 set {Confianza} = 0
 set {Pistas} = 0
 La lluvia golpeaba las ventanas de la oficina.
-audio "res://sounds/lluvia.wav"
 Era una de esas noches en las que la ciudad parecía esconder más secretos de los habituales.
 Valentine (normal): Otro día sin respuestas...
 Tres golpes interrumpieron el silencio.
