@@ -10,6 +10,19 @@ Sofia: Mi hermano dibujó las figuras para registrar las operaciones.
 Valentine: Y utilizó sus números para esconder la ubicación de las pruebas.
 Sofia: El encargado no sabía que había guardado copias.
 Valentine: Exactamente.
+Valentine dibujó cuatro columnas en una hoja.
+Valentine: Grulla, expedientes de vivienda. Zorro, terrenos. Barco, locales comerciales. Pájaro, traslado de originales.
+Sofia: El pájaro no era otra clase de propiedad. Era la fase final.
+Valentine: Eso explica por qué aparece junto a la palabra salida.
+- Deducir que el pájaro identifica el traslado de pruebas.
+	set {Pistas} += 2
+	Valentine: Los registros de salida deben conducir al almacén de originales.
+- Deducir que anuncia un nuevo robo al azar.
+	Sofia: No encaja con las anotaciones. Aquí aparece junto a registros de transporte.
+	Valentine: Revisemos esa posibilidad.
+- Pedir a Sofia que reconstruya el código de su hermano.
+	set {Confianza} += 1
+	Sofia: Él añadió los números para que yo pudiera encontrar el casillero sin escribir su ubicación completa.
 Valentine examinó la última página.
 Había un dibujo del pájaro junto a la dirección de una antigua bodega.
 Sofia: ¿La salida?
@@ -32,6 +45,11 @@ if {Pistas} >= 5:
 else:
 	Valentine: Todavía hay demasiadas cosas que no podemos demostrar.
 	Sofia: Entonces debemos encontrar los documentos originales.
+Sofia: ¿Y por qué el encargado nos dio el barco?
+Valentine: Sabía que buscábamos la libreta. Quizá esperaba que abriéramos el casillero y lleváramos las copias fuera del depósito.
+Sofia: Para recuperarlas sin que quedara constancia de que él entró.
+Valentine: Es una explicación posible. No sabemos todavía si era su intención.
+Sofia: Entonces debemos actuar como si supiera todo lo que hemos encontrado.
 De pronto, alguien deslizó un sobre por debajo de la puerta.
 Sofia: ¿Quién está ahí?
 Valentine abrió la puerta, pero el pasillo estaba vacío.

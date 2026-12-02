@@ -10,6 +10,27 @@ El desconocido guardó silencio.
 Valentine: Utilizabas los archivos para modificar documentos de propiedades.
 Valentine: Cuando alguien descubría el fraude, recuperabas las pruebas mediante los robos.
 Anonimo: Veo que hicieron su tarea.
+Anonimo: ¿Sabes cuántas veces intenté convencer a tu hermano de que dejara de guardar copias?
+Sofia: ¿Y cuando no lo hizo, mandaste registrar su casa?
+Anonimo: Los originales pertenecían al archivo. Yo solo recuperaba lo que consideraba mío.
+Valentine: Las propiedades pertenecían a las víctimas, no al archivo.
+- Contrastar su versión con las fechas de las transferencias.
+	set {Pistas} += 2
+	Valentine: Los robos ocurrieron después de las reclamaciones. No recuperabas archivos extraviados, eliminabas pruebas.
+	Anonimo: Las fechas pueden interpretarse de muchas maneras.
+- Permitir que Sofia le pregunte por las víctimas.
+	set {Confianza} += 2
+	Sofia: ¿Alguna vez pensaste en la gente que perdió su casa?
+	Anonimo: Yo no elegía quién tenía dinero para defenderse.
+- Discutir sin presentar ninguna evidencia.
+	set {Confianza} -= 1
+	Anonimo: Tu indignación no demuestra nada.
+if {Pistas} >= 10:
+	Valentine: Tenemos copias suficientes para que un perito compare las firmas y los sellos.
+elif {Pistas} >= 5:
+	Valentine: Tenemos registros que justifican una investigación formal.
+else:
+	Valentine: Todavía necesitamos preservar los originales.
 Sofia: ¿Por qué las figuras de papel?
 Anonimo: Cada figura identificaba un grupo de expedientes.
 Anonimo: Era una forma de marcar el trabajo terminado sin dejar nombres.
@@ -37,11 +58,14 @@ Era el momento de tomar la última decisión.
 	set {Confianza} -= 1
 	Valentine: Ninguna prueba vale más que nuestras vidas.
 	Sofia: Espero que sepas lo que estás haciendo.
+Sofia: No voy a arriesgar nuestra vida por una libreta.
+Valentine: Tampoco yo. Mantengamos la distancia y esperemos el apoyo.
+El desconocido miró hacia la salida. El sonido de un vehículo se escuchó en el exterior.
 El desconocido observó los documentos que lo rodeaban.
-if {Pistas} >= 7:
+if {Pistas} >= 12:
 	Anonimo: ¿Cuántas copias hicieron?
 	Valentine: Las suficientes para que esto no termine aquí.
-elif {Pistas} >= 4:
+elif {Pistas} >= 6:
 	Anonimo: Tienen algunas pruebas. Pero demostrarlo será otra historia.
 	Valentine: No nos rendiremos.
 else:

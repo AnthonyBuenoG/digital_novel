@@ -13,6 +13,21 @@ Sofia: ¿Qué dice?
 Valentine: Salida.
 Sofia: Cuatro, uno, siete... El reloj marcaba las cuatro y diecisiete.
 Valentine: Demasiadas coincidencias.
+En el margen había una lista de fechas. Una de ellas estaba rodeada tres veces.
+Sofia: Esa fue la noche anterior al robo.
+Valentine: Y aquí escribió que faltaban originales. ¿Qué crees que quiso decir?
+- Relacionar los números con el reloj y el casillero.
+	set {Pistas} += 2
+	Valentine: Cuatro, uno y siete forman una referencia. El reloj confirma el orden.
+	Sofia: No son tres números independientes.
+- Interpretar los números como fechas de futuros robos.
+	Valentine: Podrían ser días del mes.
+	Sofia: Pero las fechas de los robos no coinciden. Probemos otra hipótesis.
+- Pedirle a Sofia que identifique la letra y las anotaciones.
+	set {Confianza} += 2
+	Sofia: Las cifras son suyas. Cuando tenía miedo de olvidar algo, lo escribía a lápiz.
+	Valentine: Entonces distinguiremos sus marcas de las figuras originales.
+Valentine: Sea cual sea el significado, conservaremos una copia.
 Valentine fotografió las páginas de la libreta con su teléfono.
 set {Pistas} += 1
 Después cerró la libreta y la guardó cuidadosamente.
@@ -27,6 +42,21 @@ En el reverso estaba escrita la palabra casillero.
 Valentine: Cuatrocientos diecisiete.
 Sofia: ¿Crees que la llave abre ese casillero?
 Valentine: Es nuestra mejor posibilidad.
+Sofia encontró una frase escrita en una esquina casi borrada.
+Sofia: Si algo me pasa, no dejes que desaparezcan los nombres.
+Valentine: No estaba pensando únicamente en protegerse.
+- Registrar la frase y las fechas como parte del expediente.
+	set {Pistas} += 1
+	Valentine: Esto documenta que temía perder las pruebas antes del robo.
+- Preguntar a Sofia cómo se siente al leerla.
+	set {Confianza} += 1
+	Sofia: Me duele que no me pidiera ayuda. Pero quiero entenderlo.
+- Cerrar la libreta y salir cuanto antes.
+	Sofia: Está bien. La leeremos después.
+if {Confianza} >= 4:
+	Sofia: Te agradezco que no hayas convertido a mi hermano en un sospechoso sin escucharlo.
+else:
+	Sofia: Todavía no sé qué pensar de todo esto.
 Un ruido procedente de la calle interrumpió la conversación.
 Sofia se acercó a la ventana.
 Sofia: Valentine... hay alguien ahí abajo.

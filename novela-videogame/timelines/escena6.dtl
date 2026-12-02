@@ -22,6 +22,21 @@ Sofia: Nunca imaginé que estuviera metido en algo así.
 	set {Confianza} -= 1
 	Valentine: Si participó, tendrá que asumir las consecuencias.
 	Sofia: Lo sé. Pero no necesitaba que me lo dijeras de esa manera.
+Sofia se sentó en una silla junto al pasillo.
+Sofia: Cuando era niña, mi hermano me enseñó a doblar grullas. Decía que el papel podía convertirse en cualquier cosa.
+Valentine: No tienes que renunciar a esos recuerdos para reconocer lo que hizo.
+Sofia: ¿Y si todo este tiempo he estado defendiendo a la persona equivocada?
+Valentine: Estamos investigando hechos, no eligiendo a quién querer.
+- Proponer que su hermano declare con asesoría legal.
+	set {Confianza} += 1
+	Sofia: Quiero que pueda contar todo sin esconderse otra vez.
+- Separar las autorizaciones iniciales de las posteriores.
+	set {Pistas} += 1
+	Valentine: Así podremos distinguir su participación de las amenazas que denuncie.
+- Sugerir que oculten su firma del expediente.
+	set {Confianza} -= 2
+	Sofia: No. Si hacemos eso, seríamos parte del mismo problema.
+	Valentine: Tienes razón. Conservaremos el documento.
 El teléfono de Sofia vibró.
 Había recibido un mensaje de su hermano.
 Sofia: Dice que no debimos abrir el casillero.
@@ -35,5 +50,14 @@ Sofia: También dice que alguien se encargaba de recuperar las pruebas de las v�
 Valentine: El hombre de la gorra.
 Sofia: Hay otro mensaje.
 Valentine: Léelo.
+if {Confianza} >= 6:
+	Sofia: Le pedí que nos enviara una declaración firmada y aceptó hablar con las autoridades.
+	set {Pistas} += 1
+elif {Confianza} >= 3:
+	Sofia: Dice que hablará cuando se sienta seguro.
+else:
+	Sofia: No quiere seguir respondiendo. Tendremos que comprobar su versión por otros medios.
+Valentine: Su testimonio importa, pero no sustituye los documentos.
+Sofia volvió a mirar la pantalla.
 Sofia: El pájaro es la última salida.
 jump escena7/

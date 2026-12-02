@@ -10,6 +10,22 @@ elif {Confianza} == 1:
 else:
 	Sofia: Te pido que respetes las cosas de mi hermano.
 	Valentine: Entendido. Solo buscaré evidencias.
+Sofia señaló una fotografía familiar caída junto al sofá.
+Sofia: La tomamos cuando consiguió su empleo en el archivo. Estaba tan orgulloso.
+Valentine: ¿Cuánto tiempo llevaba allí?
+Sofia: Cinco años. Los últimos meses fueron distintos. Dejó de visitarme y cambió de número.
+Valentine: Antes de tocar el reloj, revisemos el lugar.
+- Examinar la puerta y los cajones.
+	set {Pistas} += 1
+	Valentine: La puerta fue forzada, pero solo registraron el escritorio y un cajón de documentos.
+	Sofia: Sabían dónde buscar.
+- Dejar que Sofia explique qué objetos faltan.
+	set {Confianza} += 1
+	Sofia: Una carpeta verde y el teléfono de trabajo. Lo demás parece desordenado a propósito.
+	Valentine: Tu conocimiento de la casa nos ayuda mucho.
+- Concentrarse exclusivamente en el reloj.
+	Valentine: Sigamos la indicación de tu hermano.
+	Sofia: Espero que no perdamos otros detalles.
 Valentine recorrió la habitación con la mirada.
 Sobre una pared descansaba un antiguo reloj detenido a las cuatro y diecisiete.
 Valentine: ¿Ese reloj siempre ha estado detenido?
@@ -17,7 +33,7 @@ Sofia: No. Mi hermano lo cuidaba mucho.
 Valentine retiró el reloj de la pared.
 Detrás había un sobre amarillento sujeto con cinta.
 Sofia: ¿Qué contiene?
-Dentro encontraron una llave metálica y un pequeño zorro de papel.
+Dentro encontraron una llave metálica y un pequeño zorro de papel. Sofia distinguió un uno escrito en el borde.
 Valentine: Otra figura.
 Sofia: Pero el zorro apareció en uno de los robos anteriores.
 Valentine: Exactamente. Alguien está conectando los casos.
@@ -33,6 +49,17 @@ Valentine: Exactamente. Alguien está conectando los casos.
 - Guardar los objetos y continuar buscando.
 	Valentine: Los examinaremos después.
 	Sofia: Espero que no estemos pasando algo por alto.
+if {Pistas} >= 3:
+	Valentine: El patrón es selectivo. No debemos tratar este caso como un robo cualquiera.
+	Sofia: Voy a anotar qué objetos quedaron intactos.
+elif {Pistas} >= 1:
+	Valentine: Tenemos indicios, pero todavía no sabemos quién los dejó.
+else:
+	Valentine: Por ahora solo tenemos objetos sin una explicación comprobable.
+Sofia: ¿Y si quien dejó el zorro detrás del reloj no fue el ladrón?
+Valentine: Es posible. Tu hermano pudo esconderlo antes del robo.
+Sofia: Entonces estaba preparando algo.
+Valentine: O temía que alguien viniera por él.
 Sofia observó una pequeña mesa junto a la ventana.
 Sofia: ¡La libreta!
 Valentine: ¿La que utilizaba tu hermano?

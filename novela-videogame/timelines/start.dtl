@@ -12,6 +12,12 @@ Sofia: Soy Sofia. También soy detective, aunque esta vez el caso es personal.
 Valentine: Te escucho.
 Sofia: Hace tres días entraron en el departamento de mi hermano.
 Sofia: Le robaron documentos, dinero y algunas pertenencias.
+Sofia sacó una fotografía de su bolsillo. Mostraba una puerta abierta y un cajón vacío.
+Sofia: Mi hermano guardaba dinero en la cocina. No tocaron ese dinero. Se llevaron el que estaba junto a sus documentos.
+Valentine: Quizá el dinero solo servía para aparentar un robo común.
+Sofia: Eso pensé. Pero mi superior me apartó del caso por ser familiar de la víctima.
+Valentine: Y por eso necesitas a alguien externo.
+Sofia: Necesito a alguien que no dé por cerrado el expediente antes de leerlo.
 Valentine: ¿La policía encontró algo?
 Sofia: Nada. Excepto esto.
 Sofia colocó una pequeña grulla de papel sobre el escritorio.
@@ -43,6 +49,27 @@ Valentine: Todavía no lo sé.
 Sofia: Antes de marcharse, mi hermano me dijo una frase muy extraña.
 Valentine: ¿Cuál?
 Sofia: Que buscara lo que hay detrás del reloj.
+Valentine abrió un expediente nuevo y escribió la fecha.
+Sofia: ¿Qué vas a investigar primero?
+- Comparar los informes de los cuatro robos.
+	set {Pistas} += 1
+	Valentine: En todos faltan documentos, pero los objetos de mayor valor permanecen intactos.
+	Sofia: Entonces buscaban algo concreto.
+- Preguntar por la última conversación con su hermano.
+	set {Confianza} += 1
+	Sofia: Me pidió perdón. Pensé que era por olvidar mi cumpleaños.
+	Valentine: No tienes que interpretar aquella conversación tú sola.
+- Dar por hecho que se trata de una banda de ladrones.
+	Valentine: Empezaremos por los objetos robados.
+	Sofia: No olvides que las figuras son lo único que une los casos.
+if {Confianza} >= 2:
+	Sofia: Hay algo que no puse en el informe. Mi hermano tenía miedo de que alguien del trabajo lo encontrara.
+	Valentine: Lo tendré presente.
+else:
+	Sofia: Prefiero hablar de los detalles cuando estemos allí.
+	Valentine: Está bien.
+Valentine: No prometo que la verdad sea agradable. Solo que no dejaré de buscarla.
+Sofia: Eso es suficiente.
 Valentine tomó su abrigo.
 Valentine: Llévame a su departamento.
 jump escena2/
