@@ -1,0 +1,29 @@
+# ESCENA 4 - Sabado 10 de octubre, 11:00 am (PROPUESTA, ajusta a tu gusto)
+# Despues de escena3 agrega al final: jump escena4/
+
+Valentine ha pasado la mañana revisando las fotos de la libreta. Sofia llega a su oficina con dos cafés.
+Sofia: ¿Encontraste algo?
+Valentine: El número del origami aparece en las últimas páginas, subrayado tres veces: cuatro, uno, siete.
+Sofia: ¿Una dirección? ¿Un casillero?
+Valentine: Hay un depósito de documentos del juzgado en el centro. Sus casilleros tienen tres dígitos.
+Sofia se queda mirando el vaso.
+Sofia: Mi hermano trabajaba ahí como contador externo... Nunca me dijo para quién.
+
+- Ir esta misma tarde al depósito, antes de que alguien limpie las pistas.
+	set {Pistas} += 1
+	Valentine: Si alguien nos vigila, no podemos darle tiempo.
+	Sofia: Entonces vamos ahora.
+- Pedirle a Sofia que te cuente todo lo que sabe, sin ocultar nada.
+	set {Confianza} += 1
+	Sofia (feliz): Gracias por preguntarme, y no solo por decidir por mí.
+	Sofia: Mi hermano me dio una llave pequeña hace un mes. Dijo que era "para emergencias".
+	Valentine: Esa llave puede abrir el casillero.
+- Esperar a mañana y preparar un plan con calma.
+	set {Confianza} += 1
+	Valentine: Si vamos a ciegas, nos atrapan.
+	Sofia: Está bien... pero no puedo dormir pensando en eso.
+
+Sofia: Valentine, sea lo que sea, no pienso soltar esto.
+Valentine: Ya lo sé. Vamos.
+
+jump escena5/
