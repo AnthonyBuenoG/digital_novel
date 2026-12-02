@@ -1,7 +1,6 @@
 # ESCENA 2 - Viernes 09 de octubre, 9:30 pm
 # Necesita que Confianza empiece en 0 (Proyecto > Configuración > Dialogic > Variables)
 
-[audio channel="music" path="res://sounds/musica_club.mp3" volume="-10" fade="2.0" loop="true"]
 # [background path="res://fondos/club.png" fade="1.0"]
 
 Sofía se encuentra con Valentine en el club tomando unos tragos. La música suena baja en la zona de la barra; hay luces ámbar y poca gente. Sofía ya tiene una copa casi vacía y no deja de girar el vaso entre los dedos.
@@ -24,7 +23,6 @@ else:
 
 # ---- Desarrollo ----
 Sofia saca el origami de su bolso, lo deja sobre la barra con cuidado y lo mira como si pesara más de lo que parece.
-[audio channel="sfx" path="res://sounds/papel.wav" volume="-4"]
 Sofia: Es una grulla. En la escena del robo de mi hermano había una igual, sobre la mesa de su estudio.
 Sofia: Leí los informes de los otros casos que salieron en las noticias. En todos aparece una figura distinta: un zorro en el primero, un barco en el segundo...
 Valentine: Y la policía nunca lo relacionó.
@@ -54,11 +52,8 @@ Sofia: Dime qué quieres hacer. Yo ya no puedo quedarme esperando.
 	Sofia se relaja, apoya la barbilla en la mano y por primera vez sonríe de verdad. Desde una mesa al fondo, un hombre con gorra baja el celular y los observa un segundo más.
 
 # ---- Cierre ----
-[audio channel="music" fade="1.5"]
-[audio channel="sfx" path="res://sounds/vibracion_celular.wav" volume="-4"]
 El celular de Valentine vibra sobre la barra: un número desconocido. Es una foto: otra figura de papel, un pájaro de alas abiertas, colocada sobre la puerta de su auto.
-Mensaje anónimo - "Dejen de buscar."
-[audio channel="music" path="res://sounds/musica_tension.mp3" volume="-8" fade="1.0" loop="true"]
+Anonimo: Dejen de buscar.
 Sofia lee el mensaje por encima del hombro de Valentine. El color se le va del rostro.
 Sofia: Nos están viendo, Valentine. Saben dónde estamos.
 Valentine: (en voz baja) Quédate cerca de mí. Salimos por la puerta de atrás.
