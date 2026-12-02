@@ -18,6 +18,10 @@ config/icon="res://icon.svg"
 
 Dialogic="*uid://ds2q0uclmolvu"
 
+[audio]
+
+general/text_to_speech=true
+
 [dialogic]
 
 directories/dch_directory={

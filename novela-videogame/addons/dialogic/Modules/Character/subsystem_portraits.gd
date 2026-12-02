@@ -104,6 +104,8 @@ func _create_character_node(character:DialogicCharacter, container:DialogicNode_
 
 ## Changes the portrait of a specific [character node].
 func _change_portrait(character_node: Node2D, portrait: String, fade_animation:="", fade_length := 0.5) -> Dictionary:
+	if not is_instance_valid(character_node) or character_node.is_queued_for_deletion():
+		return {}
 	var character: DialogicCharacter = character_node.get_meta('character')
 
 	if portrait.is_empty():
@@ -163,7 +165,12 @@ func _change_portrait(character_node: Node2D, portrait: String, fade_animation:=
 		portrait_node.set_meta('scene', scene_path)
 
 
-	if portrait_node:
+	if not is_instance_valid(character_node) or character_node.is_queued_for_deletion():
+		if is_instance_valid(portrait_node) and not portrait_node.is_inside_tree():
+			portrait_node.free()
+		return {}
+
+	if is_instance_valid(portrait_node):
 		for i in copy_state_vars:
 			if i in portrait_node:
 				portrait_node.set(i, copy_state_vars[i])
@@ -180,7 +187,7 @@ func _change_portrait(character_node: Node2D, portrait: String, fade_animation:=
 			character_node.add_child(portrait_node)
 
 		## Handle Cross-Animating
-		if previous_portrait and previous_portrait != portrait_node:
+		if is_instance_valid(previous_portrait) and previous_portrait != portrait_node:
 			if not fade_animation.is_empty() and fade_length > 0:
 				var fade_out := _animate_node(previous_portrait, fade_animation, fade_length, 1, true)
 				var _fade_in := _animate_node(portrait_node, fade_animation, fade_length, 1, false)
@@ -419,6 +426,8 @@ func add_character(character: DialogicCharacter, container: DialogicNode_Portrai
 
 	_move_character(character_node, transform)
 	await _change_portrait(character_node, portrait)
+	if not is_instance_valid(character_node) or character_node.is_queued_for_deletion():
+		return null
 
 	return character_node
 
@@ -440,6 +449,8 @@ func change_character_portrait(character: DialogicCharacter, portrait: String, f
 	fade_animation = DialogicPortraitAnimationUtil.guess_animation(fade_animation, DialogicPortraitAnimationUtil.AnimationType.CROSSFADE)
 
 	var info := await _change_portrait(character_nodes[character.get_identifier()], portrait, fade_animation, fade_length)
+	if info.is_empty() or not is_character_joined(character):
+		return
 	portraits[character.get_identifier()].portrait = info.portrait
 	character_portrait_changed.emit(info)
 
@@ -624,6 +635,8 @@ func change_speaker(speaker: DialogicCharacter = null, portrait := "") -> void:
 			portrait = container.portrait_prefix + portrait
 
 		await _change_portrait(character_node, portrait, fade_animation, fade_length)
+		if not is_instance_valid(character_node) or character_node.is_queued_for_deletion():
+			continue
 
 		# if the character has no portraits _change_portrait won't actually add a child node
 		if character_node.get_child_count() == 0:

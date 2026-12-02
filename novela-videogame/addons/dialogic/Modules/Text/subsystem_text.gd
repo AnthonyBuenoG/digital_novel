@@ -91,6 +91,7 @@ var parse_stack: Array[Dictionary] = []
 ####################################################################################################
 
 func _ready() -> void:
+	text_started.connect(_origami_speak)
 	dialogic.event_handled.connect(hide_next_indicators)
 
 	_autopauses = {}
@@ -107,6 +108,7 @@ func _post_install() -> void:
 
 
 func _clear_state(_clear_flag:=DialogicGameHandler.ClearFlags.FULL_CLEAR) -> void:
+	DisplayServer.tts_stop()
 	dialog_text = ""
 	dialog_text_parsed = ""
 	speaker_identifier = ""
@@ -747,3 +749,51 @@ func modifier_autopauses(text:String) -> String:
 	return text
 
 #endregion
+
+
+# Doblaje automatico de Origami.
+func _origami_speak(info: Dictionary) -> void:
+	DisplayServer.tts_stop()
+	var spoken: String = str(info.get("text", ""))
+	spoken = RegEx.create_from_string(r"\[[^\]]*\]").sub(spoken, "", true).strip_edges()
+	if spoken.is_empty():
+		return
+	var character = info.get("character")
+	var speaker_name: String = ""
+	if character is DialogicCharacter:
+		speaker_name = character.get_character_name().to_lower()
+	var voices := DisplayServer.tts_get_voices()
+	var spanish: Array[Dictionary] = []
+	var latin: Array[Dictionary] = []
+	for voice in voices:
+		var lang: String = str(voice.get("language", "")).to_lower().replace("_", "-")
+		if lang.begins_with("es"):
+			spanish.append(voice)
+			if lang != "es-es" and lang != "es":
+				latin.append(voice)
+	if spanish.is_empty():
+		return
+	var pool: Array[Dictionary] = latin if not latin.is_empty() else spanish
+	var chosen: Dictionary = pool[0]
+	var female := speaker_name.contains("sofia")
+	var hints := ["sabina", "helena", "laura", "paulina", "female", "zira", "dalia"] if female else ["raul", "raúl", "pablo", "jorge", "male", "alvaro", "álvaro"]
+	for voice in pool:
+		var voice_name: String = str(voice.get("name", "")).to_lower()
+		for hint in hints:
+			if voice_name.contains(hint) and (hint != "male" or not voice_name.contains("female")):
+				chosen = voice
+				break
+		if chosen == voice and voice != pool[0]:
+			break
+	var pitch: float = 1.0
+	var rate: float = 0.95
+	if female:
+		pitch = 1.15
+	elif speaker_name.contains("anonimo"):
+		pitch = 0.75
+		rate = 0.85
+	elif speaker_name.contains("valentine"):
+		pitch = 0.9
+	else:
+		rate = 0.85
+	DisplayServer.tts_speak(spoken, str(chosen.get("id", "")), 80, pitch, rate, 0, true)
