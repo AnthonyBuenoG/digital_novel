@@ -27,7 +27,8 @@ directories/dch_directory={
 }
 directories/dtl_directory={
 "escena2": "res://timelines/escena2.dtl",
-"escena3": "res://timelines/escena3.dtl",
+"escena4": "res://timelines/escena4.dtl",
+"escena5": "res://timelines/escena5.dtl",
 "start": "res://timelines/start.dtl"
 }
 layout/style_directory={
