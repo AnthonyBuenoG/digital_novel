@@ -1,8 +1,10 @@
 if {Pistas} >= 12 and {Confianza} >= 7:
+	[background arg="res://fondos/final_bueno.webp" fade="0.0"]
+	audio "res://sounds/final_bueno.wav"
 	A lo lejos comenzaron a escucharse sirenas.
 	Anonimo: ¿Qué hicieron?
-	Valentine: Antes de venir dejamos constancia de nuestra investigación. El expediente permitió que actuaran a tiempo.
-	Sofia: Y ahora tenemos los documentos originales.
+	Valentine (alerta): Antes de venir dejamos constancia de nuestra investigación. El expediente permitió que actuaran a tiempo.
+	Sofia (normal): Y ahora tenemos los documentos originales.
 	El desconocido comprendió que ya no podía ocultar la verdad.
 	Las autoridades llegaron y aseguraron la bodega.
 	El responsable fue detenido y los documentos quedaron bajo custodia.
@@ -11,28 +13,30 @@ if {Pistas} >= 12 and {Confianza} >= 7:
 	La investigación permitió identificar a todas las víctimas del fraude.
 	Varias pertenencias robadas fueron recuperadas y comenzó el proceso para devolver las propiedades afectadas.
 	El hermano de Sofia regresó a la ciudad y aceptó declarar sobre su participación.
-	Sofia: Mi hermano cometió errores. Pero al menos ahora está dispuesto a asumirlos.
-	Valentine: Decir la verdad también tiene consecuencias.
-	Sofia: Lo sé. Y estaremos preparados para ellas.
-	Sofia: Hoy acompañé a una de las víctimas a reconocer sus documentos. Lloró cuando vio la escritura de su casa.
-	Valentine: Recuperar un documento es el primer paso. El proceso legal todavía llevará tiempo.
-	Sofia: Mi hermano también tendrá que enfrentar ese proceso. No pediré que lo perdonen solo por ser mi familia.
-	Valentine: Su declaración ayudará a esclarecer lo ocurrido, pero no borra su participación.
-	Sofia: Por primera vez puedo hablar de él sin sentir que tengo que defender cada cosa que hizo.
-	Valentine: Y eso también es una forma de avanzar.
+	Sofia (feliz): Mi hermano cometió errores. Pero al menos ahora está dispuesto a asumirlos.
+	Valentine (alerta): Decir la verdad también tiene consecuencias.
+	Sofia (feliz): Lo sé. Y estaremos preparados para ellas.
+	Sofia (normal): Hoy acompañé a una de las víctimas a reconocer sus documentos. Lloró cuando vio la escritura de su casa.
+	Valentine (normal): Recuperar un documento es el primer paso. El proceso legal todavía llevará tiempo.
+	Sofia (normal): Mi hermano también tendrá que enfrentar ese proceso. No pediré que lo perdonen solo por ser mi familia.
+	Valentine (feliz): Su declaración ayudará a esclarecer lo ocurrido, pero no borra su participación.
+	Sofia (feliz): Por primera vez puedo hablar de él sin sentir que tengo que defender cada cosa que hizo.
+	Valentine (feliz): Y eso también es una forma de avanzar.
 	Sofia colocó una grulla de papel sobre el escritorio de Valentine.
-	Valentine: ¿Otro origami?
+	Valentine (confundido): ¿Otro origami?
 	Sofia (feliz): Esta vez no es una amenaza.
 	Sofia (feliz): Es un recuerdo de nuestro primer caso juntos.
-	Valentine: ¿Nuestro primer caso?
+	Valentine (confundido): ¿Nuestro primer caso?
 	Sofia (feliz): ¿O pensabas deshacerte de mí tan fácilmente?
-	Valentine: Supongo que necesitaré otro escritorio.
+	Valentine (feliz): Supongo que necesitaré otro escritorio.
 	Por primera vez en varios días, la oficina se llenó de risas.
 	Las figuras que alguna vez representaron miedo ahora eran el recuerdo de una verdad recuperada.
 	FINAL BUENO
 	LA VERDAD AL DESCUBIERTO
 	Caso resuelto.
 elif {Pistas} >= 6:
+	[background arg="res://fondos/final_agridulce.webp" fade="0.0"]
+	audio "res://sounds/final_agridulce.wav"
 	El desconocido miró hacia la puerta.
 	Anonimo: Esto todavía no ha terminado.
 	Antes de que llegara el apoyo solicitado, abandonó la bodega. Los detectives no intentaron detenerlo por su cuenta.
@@ -44,16 +48,16 @@ elif {Pistas} >= 6:
 	Algunas víctimas pudieron recuperar sus bienes.
 	Pero las pruebas no fueron suficientes para localizar y procesar al principal responsable.
 	El hermano de Sofia regresó para declarar.
-	Sofia: Al menos sabemos lo que ocurrió.
-	Valentine: Sí. Aunque todavía falta hacer justicia.
+	Sofia (triste): Al menos sabemos lo que ocurrió.
+	Valentine (confundido): Sí. Aunque todavía falta hacer justicia.
 	if {Confianza} >= 5:
-		Sofia: No quiero abandonar la investigación.
-		Valentine: Entonces seguiremos trabajando juntos.
-		Sofia: Hasta encontrarlo.
+		Sofia (triste): No quiero abandonar la investigación.
+		Valentine (normal): Entonces seguiremos trabajando juntos.
+		Sofia (feliz): Hasta encontrarlo.
 	else:
-		Sofia: Creo que necesito alejarme de todo esto.
-		Valentine: Entiendo.
-		Sofia: Gracias por ayudarme. Aunque las cosas no terminaran como esperaba.
+		Sofia (triste): Creo que necesito alejarme de todo esto.
+		Valentine (confundido): Entiendo.
+		Sofia (triste): Gracias por ayudarme. Aunque las cosas no terminaran como esperaba.
 		Sofia abandonó lentamente la oficina.
 	Meses después, una de las víctimas envió una carta de agradecimiento por haber recuperado sus documentos.
 	El expediente del encargado seguía abierto. Su orden de localización no había dado resultados.
@@ -64,6 +68,8 @@ elif {Pistas} >= 6:
 	EL PRECIO DE LA VERDAD
 	Caso parcialmente resuelto.
 else:
+	[background arg="res://fondos/final_malo.webp" fade="0.0"]
+	audio "res://sounds/final_malo.wav"
 	El desconocido sonrió.
 	Anonimo: Saber la verdad no significa poder demostrarla.
 	El hombre abandonó la bodega antes de que llegara el apoyo solicitado. Los detectives se retiraron a un lugar seguro.
@@ -73,11 +79,11 @@ else:
 	Una semana después...
 	El caso quedó suspendido por falta de evidencias.
 	El hermano de Sofia decidió permanecer fuera de la ciudad.
-	Sofia: Estuvimos tan cerca...
-	Valentine: Cometimos errores.
-	Sofia: Y ahora todas esas personas tendrán que vivir sin respuestas.
-	Valentine: Podemos volver a intentarlo.
-	Sofia: Quizá algún día. Pero ahora necesito estar sola.
+	Sofia (triste): Estuvimos tan cerca...
+	Valentine (confundido): Cometimos errores.
+	Sofia (triste): Y ahora todas esas personas tendrán que vivir sin respuestas.
+	Valentine (feliz): Podemos volver a intentarlo.
+	Sofia (triste): Quizá algún día. Pero ahora necesito estar sola.
 	Sofia abandonó la oficina.
 	leave Sofia
 	Las autoridades conservaron las declaraciones, pero no pudieron vincular los documentos incompletos con el antiguo encargado.

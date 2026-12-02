@@ -1,63 +1,73 @@
+do Dialogic.Choices.set("use_input_action", false)
+do Dialogic.Choices.set("autofocus_first_choice", false)
+[background arg="res://fondos/deposito.webp" fade="0.0"]
 A la mañana siguiente llegaron al antiguo depósito municipal.
+audio "res://sounds/ambiente_misterio.wav"
 El edificio olía a humedad y papel envejecido.
-Sofia: Mi hermano trabajaba revisando documentos de este lugar.
-Valentine: Entonces tenía acceso a los archivos.
+Sofia (confundida): Mi hermano trabajaba revisando documentos de este lugar.
+Valentine (confundido): Entonces tenía acceso a los archivos.
 Después de identificarse como detectives, consiguieron autorización para revisar su antiguo casillero.
 En la recepción había una fotografía de los antiguos empleados.
 Sofia se detuvo frente a ella.
-Sofia: Mira, mi hermano está en la segunda fila.
-Valentine: Y el hombre de la gorra está junto a él. La placa lo identifica como antiguo encargado.
-Sofia: Así que no era un desconocido para mi hermano.
+Sofia (confundida): Mira, mi hermano está en la segunda fila.
+Valentine (confundido): Y el hombre de la gorra está junto a él. La placa lo identifica como antiguo encargado.
+Sofia (cuestionando): Así que no era un desconocido para mi hermano.
+Selecciona una opción para continuar.
 - Solicitar una copia del registro de personal.
 	set {Pistas} += 2
-	Valentine: Su salida coincide con el inicio de las denuncias por documentos alterados.
+	Valentine (normal): Su salida coincide con el inicio de las denuncias por documentos alterados.
 - Preguntar a Sofia si recuerda haberlo visto antes.
 	set {Confianza} += 1
-	Sofia: Una vez vino a casa. Mi hermano me pidió que no interrumpiera su conversación.
+	Sofia (cuestionando): Una vez vino a casa. Mi hermano me pidió que no interrumpiera su conversación.
 - Continuar directamente al casillero.
-	Valentine: Ya sabemos qué puesto ocupaba.
+	Valentine (alerta): Ya sabemos qué puesto ocupaba.
 Encontraron una larga fila de compartimentos metálicos.
-Sofia: Cuatrocientos quince... cuatrocientos dieciséis...
-Valentine: Aquí está.
+Sofia (cuestionando): Cuatrocientos quince... cuatrocientos dieciséis...
+Valentine (normal): Aquí está.
 Valentine introdujo la llave encontrada detrás del reloj.
 El casillero se abrió.
+audio "res://sounds/puerta.wav"
 Dentro había cuatro carpetas y varias fotografías.
-Sofia: Reconozco a estas personas.
-Valentine: Son las víctimas de los robos.
+Sofia (confundida): Reconozco a estas personas.
+Valentine (cuestionando): Son las víctimas de los robos.
 Cada carpeta tenía una figura de origami dibujada en la portada.
-Valentine: Alguien llevaba un registro de las víctimas.
-Sofia: ¿Pero por qué?
+Valentine (confundido): Alguien llevaba un registro de las víctimas.
+Sofia (triste): ¿Pero por qué?
 Valentine abrió una de las carpetas.
+audio "res://sounds/papel.wav"
 Contenía documentos de propiedades y registros de transferencias.
-Valentine: Parece que alguien estaba modificando documentos para apropiarse de bienes ajenos.
-Sofia: ¿Y los robos?
-Valentine: Quizá buscaban recuperar los documentos originales que demostraban el fraude.
+Valentine (alerta): Parece que alguien estaba modificando documentos para apropiarse de bienes ajenos.
+audio "res://sounds/pista.wav"
+Sofia (confundida): ¿Y los robos?
+Valentine (confundido): Quizá buscaban recuperar los documentos originales que demostraban el fraude.
+Selecciona una opción para continuar.
 - Fotografiar y comparar todos los documentos.
 	set {Pistas} += 2
-	Valentine: Las fechas coinciden con los robos.
-	Sofia: Tenemos una conexión real entre los casos.
+	Valentine (confundido): Las fechas coinciden con los robos.
+	Sofia (cuestionando): Tenemos una conexión real entre los casos.
 - Permitir que Sofia revise primero las carpetas.
 	set {Confianza} += 2
-	Sofia: Gracias por dejarme participar.
-	Valentine: Somos compañeros. Nunca lo olvides.
+	Sofia (feliz): Gracias por dejarme participar.
+	Valentine (feliz): Somos compañeros. Nunca lo olvides.
 - Revisar únicamente la carpeta del hermano.
 	set {Pistas} += 1
-	Valentine: Empecemos por el caso que nos trajo aquí.
+	Valentine (confundido): Empecemos por el caso que nos trajo aquí.
 Una carpeta contenía la reclamación de una mujer que había perdido su vivienda.
-Sofia: Aquí dice que nunca autorizó la venta.
-Valentine: Y esta copia lleva un sello de autorización posterior a su denuncia.
-Sofia: Alguien alteró el expediente para hacer parecer legítima la operación.
+Sofia (confundida): Aquí dice que nunca autorizó la venta.
+Valentine (confundido): Y esta copia lleva un sello de autorización posterior a su denuncia.
+Sofia (cuestionando): Alguien alteró el expediente para hacer parecer legítima la operación.
 if {Pistas} >= 6:
-	Valentine: Ya podemos reconstruir la secuencia documental de varios casos.
-	Sofia: No son solo coincidencias.
+	Valentine (feliz): Ya podemos reconstruir la secuencia documental de varios casos.
+	Sofia (confundida): No son solo coincidencias.
 elif {Pistas} >= 3:
-	Valentine: Hay un patrón, aunque nos faltan originales para verificarlo.
+	Valentine (cuestionando): Hay un patrón, aunque nos faltan originales para verificarlo.
 else:
-	Valentine: Tenemos una hipótesis. No la confundamos con una prueba.
-Sofia: Hay algo más debajo de las carpetas.
+	Valentine (alerta): Tenemos una hipótesis. No la confundamos con una prueba.
+Sofia (confundida): Hay algo más debajo de las carpetas.
 En el fondo del casillero encontraron un documento firmado.
 Sofia reconoció inmediatamente la firma.
-Sofia: No... esto no puede ser.
-Valentine: ¿Qué sucede?
-Sofia: Es la firma de mi hermano.
+Sofia (confundida): No... esto no puede ser.
+audio "res://sounds/suspenso.wav"
+Valentine (confundido): ¿Qué sucede?
+Sofia (confundida): Es la firma de mi hermano.
 jump escena6/

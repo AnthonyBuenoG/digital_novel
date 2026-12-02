@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bfiy7t2teigyu"
-path="res://.godot/imported/club.jpg-7b49a4042d65b964c3a23425c17a9e1e.ctex"
+uid="uid://bntjp3a67o768"
+path="res://.godot/imported/departamento.webp-11e1ea28021bf39746603a04e9aa5253.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://fondos/club.jpg"
-dest_files=["res://.godot/imported/club.jpg-7b49a4042d65b964c3a23425c17a9e1e.ctex"]
+source_file="res://fondos/departamento.webp"
+dest_files=["res://.godot/imported/departamento.webp-11e1ea28021bf39746603a04e9aa5253.ctex"]
 
 [params]
 

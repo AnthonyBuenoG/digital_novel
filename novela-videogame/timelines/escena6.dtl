@@ -1,63 +1,73 @@
+do Dialogic.Choices.set("use_input_action", false)
+do Dialogic.Choices.set("autofocus_first_choice", false)
 Sofia permaneció inmóvil frente al documento.
-Sofia: Mi hermano jamás haría algo así.
-Valentine: Una firma no nos cuenta toda la historia.
-Sofia: Pero aparece en varias transferencias.
+Sofia (confundida): Mi hermano jamás haría algo así.
+Valentine (confundido): Una firma no nos cuenta toda la historia.
+Sofia (cuestionando): Pero aparece en varias transferencias.
+[background arg="res://fondos/documentos.webp" fade="0.0"]
 Valentine revisó las fechas de los documentos.
-Valentine: Al principio autorizaba movimientos. Después comenzó a registrar irregularidades.
-Sofia: ¿Estaba involucrado?
-Valentine: Posiblemente. Aunque parece que después intentó reunir pruebas contra alguien.
+audio "res://sounds/papel.wav"
+Valentine (normal): Al principio autorizaba movimientos. Después comenzó a registrar irregularidades.
+Sofia (confundida): ¿Estaba involucrado?
+Valentine (normal): Posiblemente. Aunque parece que después intentó reunir pruebas contra alguien.
 Sofia cerró los ojos.
-Sofia: Durante meses pensé que estaba trabajando demasiado.
-Sofia: Nunca imaginé que estuviera metido en algo así.
+Sofia (confundida): Durante meses pensé que estaba trabajando demasiado.
+Sofia (confundida): Nunca imaginé que estuviera metido en algo así.
+Selecciona una opción para continuar.
 - Escuchar a Sofia y ayudarla a comprender la situación.
 	set {Confianza} += 2
-	Valentine: No eres responsable de las decisiones de tu hermano.
-	Sofia: Gracias por no juzgarme.
+	Valentine (confundido): No eres responsable de las decisiones de tu hermano.
+	Sofia (feliz): Gracias por no juzgarme.
 - Analizar las firmas y los registros de autorización.
 	set {Pistas} += 2
-	Valentine: Hay otra firma que aparece en todas las operaciones.
-	Valentine: Pertenece al antiguo encargado del depósito.
-	Sofia: Entonces él podría ser quien organizaba todo.
+	Valentine (confundido): Hay otra firma que aparece en todas las operaciones.
+	Valentine (confundido): Pertenece al antiguo encargado del depósito.
+	Sofia (confundida): Entonces él podría ser quien organizaba todo.
 - Insistir en que su hermano también debe responder.
 	set {Confianza} -= 1
-	Valentine: Si participó, tendrá que asumir las consecuencias.
-	Sofia: Lo sé. Pero no necesitaba que me lo dijeras de esa manera.
+	Valentine (confundido): Si participó, tendrá que asumir las consecuencias.
+	Sofia (cuestionando): Lo sé. Pero no necesitaba que me lo dijeras de esa manera.
 Sofia se sentó en una silla junto al pasillo.
-Sofia: Cuando era niña, mi hermano me enseñó a doblar grullas. Decía que el papel podía convertirse en cualquier cosa.
-Valentine: No tienes que renunciar a esos recuerdos para reconocer lo que hizo.
-Sofia: ¿Y si todo este tiempo he estado defendiendo a la persona equivocada?
-Valentine: Estamos investigando hechos, no eligiendo a quién querer.
+Sofia (triste): Cuando era niña, mi hermano me enseñó a doblar grullas. Decía que el papel podía convertirse en cualquier cosa.
+Valentine (alerta): No tienes que renunciar a esos recuerdos para reconocer lo que hizo.
+Sofia (triste): ¿Y si todo este tiempo he estado defendiendo a la persona equivocada?
+Valentine (confundido): Estamos investigando hechos, no eligiendo a quién querer.
+Selecciona una opción para continuar.
 - Proponer que su hermano declare con asesoría legal.
 	set {Confianza} += 1
-	Sofia: Quiero que pueda contar todo sin esconderse otra vez.
+	Sofia (triste): Quiero que pueda contar todo sin esconderse otra vez.
 - Separar las autorizaciones iniciales de las posteriores.
 	set {Pistas} += 1
-	Valentine: Así podremos distinguir su participación de las amenazas que denuncie.
+	Valentine (confundido): Así podremos distinguir su participación de las amenazas que denuncie.
 - Sugerir que oculten su firma del expediente.
 	set {Confianza} -= 2
-	Sofia: No. Si hacemos eso, seríamos parte del mismo problema.
-	Valentine: Tienes razón. Conservaremos el documento.
+	Sofia (sorprendida): No. Si hacemos eso, seríamos parte del mismo problema.
+	Valentine (cuestionando): Tienes razón. Conservaremos el documento.
 El teléfono de Sofia vibró.
+audio "res://sounds/notificacion.wav"
 Había recibido un mensaje de su hermano.
-Sofia: Dice que no debimos abrir el casillero.
-Valentine: Pregúntale quién estaba detrás de las transferencias.
+Sofia (triste): Dice que no debimos abrir el casillero.
+Valentine (confundido): Pregúntale quién estaba detrás de las transferencias.
 Sofia escribió rápidamente.
 Pasaron varios minutos antes de recibir una respuesta.
-Sofia: Dice que fue el encargado del depósito.
-Sofia: Él lo obligó a seguir autorizando documentos después de descubrir el fraude.
-Valentine: Necesitamos demostrarlo.
-Sofia: También dice que alguien se encargaba de recuperar las pruebas de las víctimas.
-Valentine: El hombre de la gorra.
-Sofia: Hay otro mensaje.
-Valentine: Léelo.
+audio "res://sounds/notificacion.wav"
+Sofia (confundida): Dice que fue el encargado del depósito.
+audio "res://sounds/pista.wav"
+Sofia (confundida): Él lo obligó a seguir autorizando documentos después de descubrir el fraude.
+Valentine (alerta): Necesitamos demostrarlo.
+Sofia (cuestionando): También dice que alguien se encargaba de recuperar las pruebas de las víctimas.
+Valentine (sorprendido): El hombre de la gorra.
+audio "res://sounds/notificacion.wav"
+Sofia (sorprendida): Hay otro mensaje.
+Valentine (alerta): Léelo.
 if {Confianza} >= 6:
-	Sofia: Le pedí que nos enviara una declaración firmada y aceptó hablar con las autoridades.
+	Sofia (cuestionando): Le pedí que nos enviara una declaración firmada y aceptó hablar con las autoridades.
 	set {Pistas} += 1
 elif {Confianza} >= 3:
-	Sofia: Dice que hablará cuando se sienta seguro.
+	Sofia (confundida): Dice que hablará cuando se sienta seguro.
 else:
-	Sofia: No quiere seguir respondiendo. Tendremos que comprobar su versión por otros medios.
-Valentine: Su testimonio importa, pero no sustituye los documentos.
+	Sofia (cuestionando): No quiere seguir respondiendo. Tendremos que comprobar su versión por otros medios.
+Valentine (alerta): Su testimonio importa, pero no sustituye los documentos.
 Sofia volvió a mirar la pantalla.
-Sofia: El pájaro es la última salida.
+Sofia (sorprendida): El pájaro es la última salida.
 jump escena7/

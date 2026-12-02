@@ -1,33 +1,39 @@
+do Dialogic.Choices.set("use_input_action", false)
+do Dialogic.Choices.set("autofocus_first_choice", false)
 La libreta estaba llena de fechas, nombres tachados y dibujos de figuras de papel.
-Sofia: Esta no parece una libreta de trabajo normal.
-Valentine: Son registros de movimientos.
+Sofia (confundida): Esta no parece una libreta de trabajo normal.
+Valentine (confundido): Son registros de movimientos.
+[background arg="res://fondos/libreta.webp" fade="0.0"]
 Valentine pasó lentamente las páginas.
+audio "res://sounds/papel.wav"
 En una de ellas aparecían cuatro figuras dibujadas.
 Una grulla, un zorro, un barco y un pájaro.
-Sofia: Son los mismos origamis.
-Valentine: Y cada figura tiene una anotación diferente.
-Valentine: Grulla, cuatro. Zorro, uno. Barco, siete.
-Sofia: ¿Y el pájaro?
-Valentine: No tiene número. Solo una palabra.
-Sofia: ¿Qué dice?
-Valentine: Salida.
-Sofia: Cuatro, uno, siete... El reloj marcaba las cuatro y diecisiete.
-Valentine: Demasiadas coincidencias.
+Sofia (confundida): Son los mismos origamis.
+Valentine (confundido): Y cada figura tiene una anotación diferente.
+Valentine (alerta): Grulla, cuatro. Zorro, uno. Barco, siete.
+audio "res://sounds/pista.wav"
+Sofia (confundida): ¿Y el pájaro?
+Valentine (confundido): No tiene número. Solo una palabra.
+Sofia (cuestionando): ¿Qué dice?
+Valentine (alerta): Salida.
+Sofia (confundida): Cuatro, uno, siete... El reloj marcaba las cuatro y diecisiete.
+Valentine (alerta): Demasiadas coincidencias.
 En el margen había una lista de fechas. Una de ellas estaba rodeada tres veces.
-Sofia: Esa fue la noche anterior al robo.
-Valentine: Y aquí escribió que faltaban originales. ¿Qué crees que quiso decir?
+Sofia (sorprendida): Esa fue la noche anterior al robo.
+Valentine (confundido): Y aquí escribió que faltaban originales. ¿Qué crees que quiso decir?
+Selecciona una opción para continuar.
 - Relacionar los números con el reloj y el casillero.
 	set {Pistas} += 2
-	Valentine: Cuatro, uno y siete forman una referencia. El reloj confirma el orden.
-	Sofia: No son tres números independientes.
+	Valentine (alerta): Cuatro, uno y siete forman una referencia. El reloj confirma el orden.
+	Sofia (confundida): No son tres números independientes.
 - Interpretar los números como fechas de futuros robos.
-	Valentine: Podrían ser días del mes.
-	Sofia: Pero las fechas de los robos no coinciden. Probemos otra hipótesis.
+	Valentine (confundido): Podrían ser días del mes.
+	Sofia (confundida): Pero las fechas de los robos no coinciden. Probemos otra hipótesis.
 - Pedirle a Sofia que identifique la letra y las anotaciones.
 	set {Confianza} += 2
-	Sofia: Las cifras son suyas. Cuando tenía miedo de olvidar algo, lo escribía a lápiz.
-	Valentine: Entonces distinguiremos sus marcas de las figuras originales.
-Valentine: Sea cual sea el significado, conservaremos una copia.
+	Sofia (confundida): Las cifras son suyas. Cuando tenía miedo de olvidar algo, lo escribía a lápiz.
+	Valentine (confundido): Entonces distinguiremos sus marcas de las figuras originales.
+Valentine (alerta): Sea cual sea el significado, conservaremos una copia.
 Valentine fotografió las páginas de la libreta con su teléfono.
 set {Pistas} += 1
 Después cerró la libreta y la guardó cuidadosamente.
@@ -36,31 +42,34 @@ Valentine observó a Sofia durante unos segundos.
 Valentine: No. Creo que debe permanecer contigo.
 Valentine le entregó la libreta.
 set {Confianza} += 1
-Sofia: Gracias. Es importante para mí.
+Sofia (feliz): Gracias. Es importante para mí.
 Entre las últimas páginas encontraron una tarjeta del depósito municipal de documentos.
 En el reverso estaba escrita la palabra casillero.
-Valentine: Cuatrocientos diecisiete.
-Sofia: ¿Crees que la llave abre ese casillero?
-Valentine: Es nuestra mejor posibilidad.
+audio "res://sounds/pista.wav"
+Valentine (confundido): Cuatrocientos diecisiete.
+Sofia (cuestionando): ¿Crees que la llave abre ese casillero?
+Valentine (confundido): Es nuestra mejor posibilidad.
 Sofia encontró una frase escrita en una esquina casi borrada.
-Sofia: Si algo me pasa, no dejes que desaparezcan los nombres.
-Valentine: No estaba pensando únicamente en protegerse.
+Sofia (sorprendida): Si algo me pasa, no dejes que desaparezcan los nombres.
+Valentine (confundido): No estaba pensando únicamente en protegerse.
+Selecciona una opción para continuar.
 - Registrar la frase y las fechas como parte del expediente.
 	set {Pistas} += 1
-	Valentine: Esto documenta que temía perder las pruebas antes del robo.
+	Valentine (confundido): Esto documenta que temía perder las pruebas antes del robo.
 - Preguntar a Sofia cómo se siente al leerla.
 	set {Confianza} += 1
-	Sofia: Me duele que no me pidiera ayuda. Pero quiero entenderlo.
+	Sofia (triste): Me duele que no me pidiera ayuda. Pero quiero entenderlo.
 - Cerrar la libreta y salir cuanto antes.
-	Sofia: Está bien. La leeremos después.
+	Sofia (feliz): Está bien. La leeremos después.
 if {Confianza} >= 4:
-	Sofia: Te agradezco que no hayas convertido a mi hermano en un sospechoso sin escucharlo.
+	Sofia (normal): Te agradezco que no hayas convertido a mi hermano en un sospechoso sin escucharlo.
 else:
-	Sofia: Todavía no sé qué pensar de todo esto.
+	Sofia (confundida): Todavía no sé qué pensar de todo esto.
 Un ruido procedente de la calle interrumpió la conversación.
+audio "res://sounds/suspenso.wav"
 Sofia se acercó a la ventana.
-Sofia: Valentine... hay alguien ahí abajo.
+Sofia (sorprendida): Valentine... hay alguien ahí abajo.
 Un hombre con gorra observaba directamente hacia el departamento.
 Al notar que Sofia lo había descubierto, comenzó a alejarse.
-Valentine: No estamos solos en esta investigación.
+Valentine (alerta): No estamos solos en esta investigación.
 jump escena4/

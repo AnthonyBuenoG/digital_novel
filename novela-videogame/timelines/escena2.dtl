@@ -1,68 +1,76 @@
+do Dialogic.Choices.set("use_input_action", false)
+do Dialogic.Choices.set("autofocus_first_choice", false)
+[background arg="res://fondos/departamento.webp" fade="0.0"]
+audio "res://sounds/puerta.wav"
 El departamento permanecía exactamente como había quedado después del robo.
 Había cajones abiertos, papeles en el suelo y muebles desplazados.
-Sofia: No he querido tocar nada desde aquella noche.
+Sofia (triste): No he querido tocar nada desde aquella noche.
 if {Confianza} >= 2:
-	Sofia: Mi hermano siempre me contaba todo. No entiendo por qué esta vez decidió guardar silencio.
-	Valentine: Encontraremos una explicación.
+	Sofia (confundida): Mi hermano siempre me contaba todo. No entiendo por qué esta vez decidió guardar silencio.
+	Valentine (normal): Encontraremos una explicación.
 elif {Confianza} == 1:
-	Sofia: Espero que encontremos algo útil.
-	Valentine: Revisaremos cada detalle.
+	Sofia (confundida): Espero que encontremos algo útil.
+	Valentine (alerta): Revisaremos cada detalle.
 else:
-	Sofia: Te pido que respetes las cosas de mi hermano.
-	Valentine: Entendido. Solo buscaré evidencias.
+	Sofia (enojada): Te pido que respetes las cosas de mi hermano.
+	Valentine (alerta): Entendido. Solo buscaré evidencias.
 Sofia señaló una fotografía familiar caída junto al sofá.
-Sofia: La tomamos cuando consiguió su empleo en el archivo. Estaba tan orgulloso.
-Valentine: ¿Cuánto tiempo llevaba allí?
-Sofia: Cinco años. Los últimos meses fueron distintos. Dejó de visitarme y cambió de número.
-Valentine: Antes de tocar el reloj, revisemos el lugar.
+Sofia (cuestionando): La tomamos cuando consiguió su empleo en el archivo. Estaba tan orgulloso.
+Valentine (feliz): ¿Cuánto tiempo llevaba allí?
+Sofia (confundida): Cinco años. Los últimos meses fueron distintos. Dejó de visitarme y cambió de número.
+Valentine (normal): Antes de tocar el reloj, revisemos el lugar.
+Selecciona una opción para continuar.
 - Examinar la puerta y los cajones.
 	set {Pistas} += 1
-	Valentine: La puerta fue forzada, pero solo registraron el escritorio y un cajón de documentos.
-	Sofia: Sabían dónde buscar.
+	Valentine (confundido): La puerta fue forzada, pero solo registraron el escritorio y un cajón de documentos.
+	Sofia (feliz): Sabían dónde buscar.
 - Dejar que Sofia explique qué objetos faltan.
 	set {Confianza} += 1
-	Sofia: Una carpeta verde y el teléfono de trabajo. Lo demás parece desordenado a propósito.
-	Valentine: Tu conocimiento de la casa nos ayuda mucho.
+	Sofia (cuestionando): Una carpeta verde y el teléfono de trabajo. Lo demás parece desordenado a propósito.
+	Valentine (alerta): Tu conocimiento de la casa nos ayuda mucho.
 - Concentrarse exclusivamente en el reloj.
-	Valentine: Sigamos la indicación de tu hermano.
-	Sofia: Espero que no perdamos otros detalles.
+	Valentine (alerta): Sigamos la indicación de tu hermano.
+	Sofia (feliz): Espero que no perdamos otros detalles.
 Valentine recorrió la habitación con la mirada.
 Sobre una pared descansaba un antiguo reloj detenido a las cuatro y diecisiete.
-Valentine: ¿Ese reloj siempre ha estado detenido?
-Sofia: No. Mi hermano lo cuidaba mucho.
+Valentine (confundido): ¿Ese reloj siempre ha estado detenido?
+Sofia (cuestionando): No. Mi hermano lo cuidaba mucho.
 Valentine retiró el reloj de la pared.
 Detrás había un sobre amarillento sujeto con cinta.
-Sofia: ¿Qué contiene?
+audio "res://sounds/papel.wav"
+Sofia (confundida): ¿Qué contiene?
 Dentro encontraron una llave metálica y un pequeño zorro de papel. Sofia distinguió un uno escrito en el borde.
-Valentine: Otra figura.
-Sofia: Pero el zorro apareció en uno de los robos anteriores.
-Valentine: Exactamente. Alguien está conectando los casos.
+audio "res://sounds/pista.wav"
+Valentine (confundido): Otra figura.
+Sofia (confundida): Pero el zorro apareció en uno de los robos anteriores.
+Valentine (cuestionando): Exactamente. Alguien está conectando los casos.
+Selecciona una opción para continuar.
 - Examinar cuidadosamente el zorro.
 	set {Pistas} += 2
-	Valentine: Tiene un número escrito. Es un uno.
-	Valentine: Además, el papel tiene parte de un sello azul.
-	Sofia: Parece un sello de alguna institución.
+	Valentine (alerta): Tiene un número escrito. Es un uno.
+	Valentine (alerta): Además, el papel tiene parte de un sello azul.
+	Sofia (confundida): Parece un sello de alguna institución.
 - Preguntarle a Sofia por los hábitos de su hermano.
 	set {Confianza} += 1
-	Sofia: Últimamente llegaba tarde del trabajo y revisaba constantemente una libreta.
-	Valentine: Puede que allí esté la respuesta.
+	Sofia (confundida): Últimamente llegaba tarde del trabajo y revisaba constantemente una libreta.
+	Valentine (confundido): Puede que allí esté la respuesta.
 - Guardar los objetos y continuar buscando.
-	Valentine: Los examinaremos después.
-	Sofia: Espero que no estemos pasando algo por alto.
+	Valentine (cuestionando): Los examinaremos después.
+	Sofia (normal): Espero que no estemos pasando algo por alto.
 if {Pistas} >= 3:
-	Valentine: El patrón es selectivo. No debemos tratar este caso como un robo cualquiera.
-	Sofia: Voy a anotar qué objetos quedaron intactos.
+	Valentine (enojado): El patrón es selectivo. No debemos tratar este caso como un robo cualquiera.
+	Sofia (sorprendida): Voy a anotar qué objetos quedaron intactos.
 elif {Pistas} >= 1:
-	Valentine: Tenemos indicios, pero todavía no sabemos quién los dejó.
+	Valentine (feliz): Tenemos indicios, pero todavía no sabemos quién los dejó.
 else:
-	Valentine: Por ahora solo tenemos objetos sin una explicación comprobable.
-Sofia: ¿Y si quien dejó el zorro detrás del reloj no fue el ladrón?
-Valentine: Es posible. Tu hermano pudo esconderlo antes del robo.
-Sofia: Entonces estaba preparando algo.
-Valentine: O temía que alguien viniera por él.
+	Valentine (normal): Por ahora solo tenemos objetos sin una explicación comprobable.
+Sofia (confundida): ¿Y si quien dejó el zorro detrás del reloj no fue el ladrón?
+Valentine (alerta): Es posible. Tu hermano pudo esconderlo antes del robo.
+Sofia (normal): Entonces estaba preparando algo.
+Valentine (alerta): O temía que alguien viniera por él.
 Sofia observó una pequeña mesa junto a la ventana.
-Sofia: ¡La libreta!
-Valentine: ¿La que utilizaba tu hermano?
-Sofia: Sí. Siempre la llevaba consigo.
-Valentine: Veamos qué estaba intentando ocultar.
+Sofia (sorprendida): ¡La libreta!
+Valentine (confundido): ¿La que utilizaba tu hermano?
+Sofia (sorprendida): Sí. Siempre la llevaba consigo.
+Valentine (normal): Veamos qué estaba intentando ocultar.
 jump escena3/

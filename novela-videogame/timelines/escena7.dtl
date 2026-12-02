@@ -1,57 +1,67 @@
+do Dialogic.Choices.set("use_input_action", false)
+do Dialogic.Choices.set("autofocus_first_choice", false)
+[background arg="res://fondos/investigacion.webp" fade="0.0"]
 De regreso en la oficina, Valentine extendió las fotografías sobre el escritorio.
+audio "res://sounds/ambiente_misterio.wav"
 Sofia colocó las tres figuras de papel junto a la libreta.
-Valentine: Grulla, zorro y barco.
-Sofia: Nos falta el pájaro.
-Valentine: Las figuras identificaban diferentes grupos de documentos dentro del fraude.
-Sofia: ¿Entonces por qué aparecían en los robos?
-Valentine: Eran marcas para confirmar qué expedientes habían recuperado.
+audio "res://sounds/papel.wav"
+Valentine (confundido): Grulla, zorro y barco.
+Sofia (cuestionando): Nos falta el pájaro.
+Valentine (confundido): Las figuras identificaban diferentes grupos de documentos dentro del fraude.
+Sofia (confundida): ¿Entonces por qué aparecían en los robos?
+Valentine (alerta): Eran marcas para confirmar qué expedientes habían recuperado.
 Sofia abrió la libreta.
-Sofia: Mi hermano dibujó las figuras para registrar las operaciones.
-Valentine: Y utilizó sus números para esconder la ubicación de las pruebas.
-Sofia: El encargado no sabía que había guardado copias.
-Valentine: Exactamente.
+Sofia (confundida): Mi hermano dibujó las figuras para registrar las operaciones.
+Valentine (cuestionando): Y utilizó sus números para esconder la ubicación de las pruebas.
+Sofia (confundida): El encargado no sabía que había guardado copias.
+Valentine (alerta): Exactamente.
 Valentine dibujó cuatro columnas en una hoja.
-Valentine: Grulla, expedientes de vivienda. Zorro, terrenos. Barco, locales comerciales. Pájaro, traslado de originales.
-Sofia: El pájaro no era otra clase de propiedad. Era la fase final.
-Valentine: Eso explica por qué aparece junto a la palabra salida.
+Valentine (confundido): Grulla, expedientes de vivienda. Zorro, terrenos. Barco, locales comerciales. Pájaro, traslado de originales.
+Sofia (confundida): El pájaro no era otra clase de propiedad. Era la fase final.
+Valentine (cuestionando): Eso explica por qué aparece junto a la palabra salida.
+Selecciona una opción para continuar.
 - Deducir que el pájaro identifica el traslado de pruebas.
 	set {Pistas} += 2
-	Valentine: Los registros de salida deben conducir al almacén de originales.
+	Valentine (confundido): Los registros de salida deben conducir al almacén de originales.
 - Deducir que anuncia un nuevo robo al azar.
-	Sofia: No encaja con las anotaciones. Aquí aparece junto a registros de transporte.
-	Valentine: Revisemos esa posibilidad.
+	Sofia (confundida): No encaja con las anotaciones. Aquí aparece junto a registros de transporte.
+	Valentine (cuestionando): Revisemos esa posibilidad.
 - Pedir a Sofia que reconstruya el código de su hermano.
 	set {Confianza} += 1
-	Sofia: Él añadió los números para que yo pudiera encontrar el casillero sin escribir su ubicación completa.
+	Sofia (normal): Él añadió los números para que yo pudiera encontrar el casillero sin escribir su ubicación completa.
 Valentine examinó la última página.
 Había un dibujo del pájaro junto a la dirección de una antigua bodega.
-Sofia: ¿La salida?
-Valentine: Puede ser el lugar donde guardaban los documentos robados antes de destruirlos.
+audio "res://sounds/papel.wav"
+Sofia (confundida): ¿La salida?
+Valentine (confundido): Puede ser el lugar donde guardaban los documentos robados antes de destruirlos.
+Selecciona una opción para continuar.
 - Comparar los sellos y las fechas de los documentos.
 	set {Pistas} += 2
-	Valentine: Los sellos coinciden con el papel de los origamis.
-	Valentine: Las figuras fueron hechas con documentos del depósito.
-	Sofia: Eso vincula al responsable con los robos.
+	Valentine (confundido): Los sellos coinciden con el papel de los origamis.
+	Valentine (cuestionando): Las figuras fueron hechas con documentos del depósito.
+	Sofia (confundida): Eso vincula al responsable con los robos.
 - Preguntar a Sofia qué desea hacer con su hermano.
 	set {Confianza} += 1
-	Sofia: Quiero que regrese y diga la verdad.
-	Valentine: Será importante que declare voluntariamente.
+	Sofia (enojada): Quiero que regrese y diga la verdad.
+	Valentine (confundido): Será importante que declare voluntariamente.
 - Concentrarse únicamente en localizar la bodega.
-	Valentine: No tenemos tiempo que perder.
-	Sofia: De acuerdo. Pero debemos ser cuidadosos.
+	Valentine (enojado): No tenemos tiempo que perder.
+	Sofia (confundida): De acuerdo. Pero debemos ser cuidadosos.
 if {Pistas} >= 5:
-	Valentine: Tenemos suficientes indicios para preparar una denuncia sólida.
-	Sofia: Por fin estamos cerca.
+	Valentine (alerta): Tenemos suficientes indicios para preparar una denuncia sólida.
+	Sofia (feliz): Por fin estamos cerca.
 else:
-	Valentine: Todavía hay demasiadas cosas que no podemos demostrar.
-	Sofia: Entonces debemos encontrar los documentos originales.
-Sofia: ¿Y por qué el encargado nos dio el barco?
-Valentine: Sabía que buscábamos la libreta. Quizá esperaba que abriéramos el casillero y lleváramos las copias fuera del depósito.
-Sofia: Para recuperarlas sin que quedara constancia de que él entró.
-Valentine: Es una explicación posible. No sabemos todavía si era su intención.
-Sofia: Entonces debemos actuar como si supiera todo lo que hemos encontrado.
+	Valentine (confundido): Todavía hay demasiadas cosas que no podemos demostrar.
+	Sofia (cuestionando): Entonces debemos encontrar los documentos originales.
+Sofia (cuestionando): ¿Y por qué el encargado nos dio el barco?
+Valentine (confundido): Sabía que buscábamos la libreta. Quizá esperaba que abriéramos el casillero y lleváramos las copias fuera del depósito.
+Sofia (cuestionando): Para recuperarlas sin que quedara constancia de que él entró.
+Valentine (alerta): Es una explicación posible. No sabemos todavía si era su intención.
+Sofia (cuestionando): Entonces debemos actuar como si supiera todo lo que hemos encontrado.
 De pronto, alguien deslizó un sobre por debajo de la puerta.
-Sofia: ¿Quién está ahí?
+audio "res://sounds/suspenso.wav"
+Sofia (sorprendida): ¿Quién está ahí?
+audio "res://sounds/puerta.wav"
 Valentine abrió la puerta, pero el pasillo estaba vacío.
 Dentro del sobre había un pájaro de papel.
 jump escena8/
